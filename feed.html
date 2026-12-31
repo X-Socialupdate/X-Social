@@ -870,6 +870,11 @@
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>
         <span>Help Center</span>
       </button>
+
+      <button class="drawer-item" style="color:#f4212e;" onclick="logoutUser();">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Log out</span>
+      </button>
     </aside>
   </div>
 
@@ -1114,6 +1119,44 @@
       state = structuredClone(defaultState);
       applyTheme();
       closeDrawer();
+      document.querySelector(".bottom-nav").style.display = "flex";
+      render();
+    }
+
+    function logoutUser() {
+      closeDrawer();
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(defaultState);
+      state.user.name = "";
+      state.user.handle = "";
+      document.getElementById("fabBtn").style.display = "none";
+      document.querySelector(".bottom-nav").style.display = "none";
+      document.getElementById("topHeader").innerHTML = `
+        <div class="header-bar">
+          <div class="brand-logo">𝕏</div>
+          <div class="header-title">تسجيل الدخول</div>
+        </div>
+      `;
+      document.getElementById("view").innerHTML = `
+        <div class="empty" style="padding-top:70px;">
+          <div style="font-size:34px;font-weight:800;color:var(--text);margin-bottom:10px;">𝕏</div>
+          <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:18px;">تم تسجيل الخروج</div>
+          <input id="loginName" class="field" placeholder="الاسم (مثال: Zaid Al-Noor)" />
+          <input id="loginHandle" class="field" placeholder="المعرف (مثال: @zaid_noor)" />
+          <button class="pill-btn blue" style="width:100%;padding:12px;" onclick="loginUser()">دخول إلى الحساب</button>
+        </div>
+      `;
+    }
+
+    function loginUser() {
+      const nameVal = (document.getElementById("loginName")?.value || "").trim() || "Zaid Al-Noor";
+      const rawHandle = (document.getElementById("loginHandle")?.value || "").trim() || "@zaid_noor";
+      const handleVal = rawHandle.startsWith("@") ? rawHandle : "@" + rawHandle;
+      state = structuredClone(defaultState);
+      state.user.name = nameVal;
+      state.user.handle = handleVal;
+      saveState();
+      document.querySelector(".bottom-nav").style.display = "flex";
       render();
     }
 
