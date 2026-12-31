@@ -4,231 +4,213 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>X - تسجيل الدخول</title>
+  <title>X-Social | تسجيل الدخول</title>
 
-<style>
+  <link rel="stylesheet" href="style.css">
 
-* {
+  <style>
 
-    box-sizing: border-box;
+    body {
 
-}
+      min-height: 100vh;
 
-body {
+      margin: 0;
 
-    margin: 0;
+      background: #080b12;
 
-    background: #000;
+      color: white;
 
-    color: white;
+      font-family: Arial, sans-serif;
 
-    font-family: Arial, sans-serif;
+      display: flex;
 
-    min-height: 100vh;
+      justify-content: center;
 
-    display: flex;
+      align-items: center;
 
-    align-items: center;
+      padding: 20px;
 
-    justify-content: center;
+      box-sizing: border-box;
 
-    padding: 20px;
+    }
 
-}
+    .login-box {
 
-.login-box {
+      width: 100%;
 
-    width: 100%;
+      max-width: 390px;
 
-    max-width: 420px;
+      background: #141a25;
 
-    padding: 35px 25px;
+      border: 1px solid #293244;
 
-    background: #080808;
+      border-radius: 18px;
 
-    border: 1px solid #252525;
+      padding: 28px;
 
-    border-radius: 22px;
+      box-sizing: border-box;
 
-    text-align: center;
+      text-align: center;
 
-}
+    }
 
-.logo {
+    .logo {
 
-    font-size: 65px;
+      font-size: 42px;
 
-    margin-bottom: 15px;
+      font-weight: bold;
 
-}
+      color: #45a9ff;
 
-h1 {
+      margin-bottom: 10px;
 
-    font-size: 28px;
+    }
 
-    margin-bottom: 10px;
+    h1 { font-size: 25px; }
 
-}
+    p { color: #aab4c5; }
 
-.subtitle {
+    input {
 
-    color: #71767b;
+      width: 100%;
 
-    margin-bottom: 30px;
+      box-sizing: border-box;
 
-}
+      padding: 15px;
 
-label {
+      margin: 9px 0;
 
-    display: block;
+      border-radius: 10px;
 
-    text-align: right;
+      border: 1px solid #344158;
 
-    margin: 18px 0 8px;
+      background: #0b101a;
 
-}
+      color: white;
 
-input {
+      font-size: 16px;
 
-    width: 100%;
+      outline: none;
 
-    padding: 16px;
+    }
 
-    background: #111;
+    button {
 
-    color: white;
+      width: 100%;
 
-    border: 1px solid #333;
+      padding: 15px;
 
-    border-radius: 12px;
+      margin-top: 15px;
 
-    outline: none;
+      border: 0;
 
-    font-size: 16px;
+      border-radius: 10px;
 
-}
+      background: #2589e8;
 
-input:focus {
+      color: white;
 
-    border-color: #1d9bf0;
+      font-size: 17px;
 
-}
+      font-weight: bold;
 
-button {
+      cursor: pointer;
 
-    width: 100%;
+    }
 
-    padding: 15px;
+    a { color: #55adff; text-decoration: none; }
 
-    border: none;
+    #message { color: #ffb6b6; font-size: 14px; }
 
-    border-radius: 30px;
-
-    background: #1d9bf0;
-
-    color: white;
-
-    font-size: 17px;
-
-    font-weight: bold;
-
-    margin-top: 25px;
-
-    cursor: pointer;
-
-}
-
-.signup {
-
-    margin-top: 25px;
-
-    color: #71767b;
-
-}
-
-.signup a {
-
-    color: #1d9bf0;
-
-    text-decoration: none;
-
-}
-
-</style>
+  </style>
 
 </head>
 
 <body>
 
-<div class="login-box">
+  <main class="login-box">
 
-<div class="logo">𝕏</div>
+    <div class="logo">X</div>
 
-<h1>مرحباً بك في X</h1>
+    <h1>مرحباً بك في X-Social</h1>
 
-<p class="subtitle">منصتك للتواصل ومشاركة الأفكار</p>
+    <p>سجّل الدخول للمتابعة</p>
 
-<form id="loginForm">
+    <form id="loginForm">
 
-<label>البريد الإلكتروني</label>
+      <input
 
-<input
+        id="username"
 
-type="email"
+        type="text"
 
-id="email"
+        placeholder="اسم المستخدم"
 
-placeholder="أدخل بريدك الإلكتروني"
+        autocomplete="username"
 
-required
+        required
 
->
+      >
 
-<label>كلمة المرور</label>
+      <input
 
-<input
+        id="password"
 
-type="password"
+        type="password"
 
-id="password"
+        placeholder="كلمة المرور"
 
-placeholder="أدخل كلمة المرور"
+        autocomplete="current-password"
 
-required
+        required
 
->
+      >
 
-<button type="submit">تسجيل الدخول</button>
+      <button type="submit">تسجيل الدخول</button>
 
-</form>
+      <p id="message"></p>
 
-<div class="signup">
+    </form>
 
-ليس لديك حساب؟
+    <p>ليس لديك حساب؟
 
-<a href="signup.html">إنشاء حساب جديد</a>
+      <a href="signup.html">إنشاء حساب جديد</a>
 
-</div>
+    </p>
 
-</div>
+  </main>
 
-<script>
+  <script>
 
-document.getElementById("loginForm")
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
 
-.addEventListener("submit", function(event) {
+      event.preventDefault();
 
-    event.preventDefault();
+      const username = document.getElementById("username").value.trim();
 
-    alert("واجهة الدخول جاهزة. سيتم ربط نظام الحسابات في المرحلة القادمة.");
+      const password = document.getElementById("password").value;
 
-});
+      if (!username || !password) {
 
-</script>
+        document.getElementById("message").textContent =
+
+          "يرجى إدخال اسم المستخدم وكلمة المرور";
+
+        return;
+
+      }
+
+      // انتقال تجريبي فقط، ليس تحققاً حقيقياً من الحساب.
+
+      window.location.href = "feed.html";
+
+    });
+
+  </script>
 
 </body>
 
