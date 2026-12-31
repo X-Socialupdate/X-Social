@@ -756,6 +756,45 @@
       `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='#1d9bf0'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='#fff' font-size='48' font-family='sans-serif'>X</text></svg>`
     );
 
+    function createNicePhotoSvg(index, label, c1, c2, accent) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='720' height='420'><defs><linearGradient id='g${index}' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/></linearGradient></defs><rect width='720' height='420' fill='url(#g${index})'/><circle cx='590' cy='90' r='115' fill='${accent}' fill-opacity='0.22'/><circle cx='120' cy='345' r='150' fill='#000000' fill-opacity='0.22'/><rect x='36' y='36' width='648' height='348' rx='24' fill='none' stroke='#ffffff' stroke-opacity='0.18' stroke-width='2'/><text x='360' y='205' text-anchor='middle' fill='#ffffff' font-size='40' font-family='sans-serif' font-weight='800'>${label}</text><text x='360' y='252' text-anchor='middle' fill='#e7e9ea' fill-opacity='0.85' font-size='18' font-family='sans-serif'>X Gallery · #${index}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const extra30PhotoPosts = Array.from({ length: 30 }, (_, i) => {
+      const n = i + 1;
+      const themes = [
+        ["#0f172a", "#1d9bf0", "#38bdf8", "SUNSET BAY"],
+        ["#111827", "#10b981", "#6ee7b7", "ALPINE PINE"],
+        ["#1f1135", "#ec4899", "#f9a8d4", "NEON NIGHTS"],
+        ["#27170a", "#f59e0b", "#fcd34d", "GOLDEN DUNE"],
+        ["#0c2d48", "#06b6d4", "#67e8f9", "OCEAN WAVE"],
+        ["#2b0d1b", "#f43f5e", "#fda4af", "CRIMSON SKY"]
+      ];
+      const [c1, c2, accent, label] = themes[i % themes.length];
+      return {
+        id: `p_extra_${n}`,
+        author: `X Studio ${n}`,
+        handle: `@x_studio_${n}`,
+        avatar: defaultAvatar,
+        verified: n % 2 === 0,
+        following: n % 3 === 0,
+        time: `${(n % 23) + 1}h`,
+        text: `صورة جميلة #${n} — ${label} ✨ #Photography #X`,
+        mediaType: "image",
+        mediaUrl: createNicePhotoSvg(n, label, c1, c2, accent),
+        muted: true,
+        replies: (n * 2) % 30,
+        reposts: (n * 7) % 180,
+        likes: 50 + n * 19,
+        views: `${(n * 2.4).toFixed(1)}K`,
+        liked: false,
+        reposted: false,
+        bookmarked: false,
+        comments: []
+      };
+    });
+
     const defaultState = {
       tab: "home",
       homeSubTab: "forYou",
@@ -830,7 +869,8 @@
           reposted: false,
           bookmarked: false,
           comments: []
-        }
+        },
+        ...extra30PhotoPosts
       ],
       notifications: [
         { id: "n1", type: "verified", text: "أعجب حساب موثق بمنشورك." },
