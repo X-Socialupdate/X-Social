@@ -6,153 +6,129 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>X - إنشاء حساب</title>
+<title>X-Social - إنشاء حساب</title>
 
 <style>
 
-* {
-
-    box-sizing: border-box;
-
-}
+* { box-sizing: border-box; }
 
 body {
 
-    margin: 0;
+  margin: 0;
 
-    min-height: 100vh;
+  min-height: 100vh;
 
-    background: #000;
+  display: flex;
 
-    color: white;
+  justify-content: center;
 
-    font-family: Arial, sans-serif;
+  align-items: center;
 
-    display: flex;
+  padding: 20px;
 
-    justify-content: center;
+  background: #080b12;
 
-    align-items: center;
+  color: white;
 
-    padding: 20px;
+  font-family: Arial, sans-serif;
 
 }
 
 .signup-box {
 
-    width: 100%;
+  width: 100%;
 
-    max-width: 440px;
+  max-width: 420px;
 
-    background: #080808;
+  padding: 28px;
 
-    border: 1px solid #252525;
+  background: #141a25;
 
-    border-radius: 22px;
+  border: 1px solid #293244;
 
-    padding: 30px 25px;
+  border-radius: 18px;
 
-    text-align: center;
+  text-align: center;
 
 }
 
 .logo {
 
-    font-size: 60px;
+  font-size: 52px;
 
-    margin-bottom: 10px;
+  font-weight: bold;
 
-}
-
-h1 {
-
-    font-size: 27px;
+  color: #2589e8;
 
 }
 
-.subtitle {
+h1 { font-size: 25px; }
 
-    color: #71767b;
-
-    margin-bottom: 25px;
-
-}
-
-label {
-
-    display: block;
-
-    text-align: right;
-
-    margin: 15px 0 8px;
-
-}
+p { color: #aab4c5; }
 
 input {
 
-    width: 100%;
+  width: 100%;
 
-    padding: 15px;
+  padding: 15px;
 
-    background: #111;
+  margin: 10px 0;
 
-    color: white;
+  background: #080b12;
 
-    border: 1px solid #333;
+  color: white;
 
-    border-radius: 12px;
+  border: 1px solid #344158;
 
-    outline: none;
+  border-radius: 10px;
 
-    font-size: 15px;
+  font-size: 16px;
 
-}
-
-input:focus {
-
-    border-color: #1d9bf0;
+  outline: none;
 
 }
+
+input:focus { border-color: #2589e8; }
 
 button {
 
-    width: 100%;
+  width: 100%;
 
-    padding: 15px;
+  padding: 15px;
 
-    margin-top: 25px;
+  margin-top: 12px;
 
-    background: #1d9bf0;
+  background: #2589e8;
 
-    color: white;
+  color: white;
 
-    border: none;
+  border: none;
 
-    border-radius: 30px;
+  border-radius: 10px;
 
-    font-size: 17px;
+  font-size: 17px;
 
-    font-weight: bold;
+  font-weight: bold;
 
-    cursor: pointer;
-
-}
-
-.login-link {
-
-    margin-top: 25px;
-
-    color: #71767b;
+  cursor: pointer;
 
 }
 
 a {
 
-    color: #1d9bf0;
+  color: #55adff;
 
-    text-decoration: none;
+  text-decoration: none;
+
+}
+
+#message {
+
+  font-size: 14px;
+
+  color: #ffb6b6;
 
 }
 
@@ -164,61 +140,99 @@ a {
 
 <div class="signup-box">
 
-<div class="logo">𝕏</div>
+  <div class="logo">𝕏</div>
 
-<h1>إنشاء حساب جديد</h1>
+  <h1>إنشاء حساب جديد</h1>
 
-<p class="subtitle">انضم إلى مجتمع X</p>
+  <p>انضم إلى مجتمع X-Social</p>
 
-<form id="signupForm">
+  <form id="signupForm">
 
-<label>الاسم الكامل</label>
+    <input
 
-<input type="text" id="name"
+      type="text"
 
-placeholder="اسمك" required maxlength="60">
+      id="name"
 
-<label>اسم المستخدم</label>
+      placeholder="الاسم الكامل"
 
-<input type="text" id="username"
+      autocomplete="name"
 
-placeholder="@username" required maxlength="30">
+      required
 
-<label>البريد الإلكتروني</label>
+    >
 
-<input type="email" id="email"
+    <input
 
-placeholder="example@email.com" required>
+      type="text"
 
-<label>كلمة المرور</label>
+      id="username"
 
-<input type="password" id="password"
+      placeholder="اسم المستخدم"
 
-placeholder="كلمة مرور قوية" required minlength="8">
+      autocomplete="username"
 
-<button type="submit">إنشاء حساب</button>
+      required
 
-</form>
+    >
 
-<div class="login-link">
+    <input
 
-لديك حساب بالفعل؟
+      type="password"
 
-<a href="login.html">تسجيل الدخول</a>
+      id="password"
 
-</div>
+      placeholder="كلمة المرور"
+
+      autocomplete="new-password"
+
+      minlength="8"
+
+      required
+
+    >
+
+    <button type="submit">إنشاء الحساب</button>
+
+    <p id="message"></p>
+
+  </form>
+
+  <p>
+
+    لديك حساب بالفعل؟
+
+    <a href="login.html">تسجيل الدخول</a>
+
+  </p>
 
 </div>
 
 <script>
 
-document.getElementById("signupForm")
+document.getElementById("signupForm").addEventListener("submit", function(event) {
 
-.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-    event.preventDefault();
+  const name = document.getElementById("name").value.trim();
 
-    alert("تم تجهيز نموذج التسجيل. سيتم تفعيل إنشاء الحسابات وربط قاعدة البيانات لاحقاً.");
+  const username = document.getElementById("username").value.trim();
+
+  const password = document.getElementById("password").value;
+
+  if (!name || !username || password.length < 8) {
+
+    document.getElementById("message").textContent =
+
+      "يرجى إدخال البيانات بشكل صحيح. كلمة المرور 8 أحرف على الأقل.";
+
+    return;
+
+  }
+
+  document.getElementById("message").textContent =
+
+    "تم إدخال البيانات تجريبياً. التسجيل الحقيقي يحتاج نظام حسابات آمن.";
 
 });
 
