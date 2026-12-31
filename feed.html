@@ -368,7 +368,7 @@
     /* Profile */
     .banner {
       height: 140px;
-      background: linear-gradient(135deg, #1d9bf0 0%, #0f172a 70%);
+      background: linear-gradient(135deg, #6d28d9 0%, #0f172a 70%);
       position: relative;
     }
 
@@ -581,32 +581,147 @@
     .drawer-overlay {
       justify-content: flex-start;
       align-items: stretch;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: none;
     }
 
     .drawer {
-      width: min(320px, 84vw);
+      width: min(350px, 84vw);
       height: 100%;
-      background: var(--bg);
+      background: #000000;
       border-right: 1px solid var(--border);
-      padding: 20px 16px;
+      padding: 20px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 4px;
+      overflow-y: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .drawer-avatar-lg {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+    }
+
+    .drawer-accounts {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-mini-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+    }
+
+    .drawer-mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .drawer-mini-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .drawer-more-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .drawer-name {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #e7e9ea;
+    }
+
+    .drawer-handle {
+      font-size: 15px;
+      color: #71767b;
+      margin-top: 2px;
+    }
+
+    .drawer-stats {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      color: #71767b;
+    }
+
+    .drawer-stats strong {
+      color: #e7e9ea;
+      font-weight: 800;
     }
 
     .drawer-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px;
+      gap: 20px;
+      padding: 13px 6px;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 700;
-      text-align: start;
+      text-align: left;
+      color: #e7e9ea;
+      width: 100%;
+    }
+
+    .drawer-item svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
     }
 
     .drawer-item:hover {
-      background: var(--elevated);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .drawer-divider {
+      border: none;
+      border-top: 1px solid #2f3336;
+      margin: 14px 0;
+      width: 100%;
     }
 
     .field {
@@ -671,25 +786,90 @@
   <!-- Profile Drawer -->
   <div class="overlay drawer-overlay" id="drawerOverlay">
     <aside class="drawer" id="drawer">
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <img id="drawerAvatar" class="post-avatar" alt="Avatar" />
-        <button class="icon-btn" onclick="closeDrawer()">✕</button>
+      <div class="drawer-top">
+        <img id="drawerAvatar" class="drawer-avatar-lg" alt="Avatar" />
+        <div class="drawer-accounts">
+          <div class="drawer-mini-wrap">
+            <img id="drawerSubAvatar1" class="drawer-mini-avatar" alt="Account" />
+          </div>
+          <div class="drawer-mini-wrap">
+            <img id="drawerSubAvatar2" class="drawer-mini-avatar" alt="Account" />
+            <span class="drawer-mini-badge">5</span>
+          </div>
+          <button class="drawer-more-btn" onclick="openEditProfile(); closeDrawer();" title="Edit profile">•••</button>
+        </div>
       </div>
+
       <div>
-        <div id="drawerName" style="font-weight:800;font-size:17px;"></div>
-        <div id="drawerHandle" style="color:var(--muted);font-size:13px;"></div>
-        <div class="stats-row">
+        <div id="drawerName" class="drawer-name"></div>
+        <div id="drawerHandle" class="drawer-handle"></div>
+        <div class="drawer-stats">
           <span><strong id="drawerFollowing"></strong> Following</span>
           <span><strong id="drawerFollowers"></strong> Followers</span>
         </div>
       </div>
-      <hr style="border:none;border-top:1px solid var(--border);width:100%;" />
-      <button class="drawer-item" onclick="closeDrawer(); openProfile();">👤 الملف الشخصي</button>
-      <button class="drawer-item" onclick="closeDrawer(); openEditProfile();">✏️ تعديل الملف الشخصي</button>
-      <button class="drawer-item" onclick="closeDrawer(); switchTab('search');">🔍 البحث والاستكشاف</button>
-      <button class="drawer-item" onclick="closeDrawer(); switchTab('messages');">✉️ الرسائل</button>
-      <button class="drawer-item" onclick="toggleTheme();">🌓 تبديل المظهر (Dark / Dim)</button>
-      <button class="drawer-item" style="color:#f4212e;" onclick="resetDemo();">♻️ إعادة ضبط البيانات</button>
+
+      <button class="drawer-item" onclick="closeDrawer(); openProfile();">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+        <span>Profile</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('notifications');">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.4.8 3.1 2.9 1.4-1.4 2.9 1.4 2.9-2.9 1.4-.8 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.8-3.1-2.9-1.4 1.4-2.9-1.4-2.9 2.9-1.4.8-3.1 3.2.4L12 2z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Subscription</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); openProfile();">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+        <span>History</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('messages');">
+        <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span>Calls</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('search');">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-4.8 6-4.8s6 2 6 4.8"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.5.3 4.5 1.9 4.5 4.5"/></svg>
+        <span>Communities</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); openCompose();">
+        <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6"/><path d="M8 13h6"/><path d="M8 17h4"/></svg>
+        <span>Articles</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('home');">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        <span>Lists</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('search');">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        <span>Spaces</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); openEditProfile();">
+        <svg viewBox="0 0 24 24"><path d="M4.5 19.5c.7-3.4 2.7-6.7 5.8-9.8C13.4 6.6 16.7 4.6 20 4c-.6 3.3-2.6 6.6-5.7 9.7-3.1 3.1-6.4 5.1-9.8 5.8z"/><circle cx="15" cy="9" r="1.3"/></svg>
+        <span>Creator Studio</span>
+      </button>
+
+      <hr class="drawer-divider" />
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('grok');">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 16 8-8"/></svg>
+        <span>Try Grok Bot</span>
+      </button>
+
+      <button class="drawer-item" onclick="toggleTheme();">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+        <span>Settings and privacy</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); resetDemo();">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>
+        <span>Help Center</span>
+      </button>
     </aside>
   </div>
 
@@ -750,10 +930,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "x_clone_state_v1";
+    const STORAGE_KEY = "x_clone_state_v3";
 
     const defaultAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='#1d9bf0'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='#fff' font-size='48' font-family='sans-serif'>X</text></svg>`
+      `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><defs><linearGradient id='av' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#6d28d9'/><stop offset='100%' stop-color='#06b6d4'/></linearGradient></defs><rect width='120' height='120' fill='url(#av)'/><circle cx='60' cy='46' r='20' fill='#ffffff' fill-opacity='0.9'/><path d='M24 104c4-22 20-34 36-34s32 12 36 34' fill='#ffffff' fill-opacity='0.9'/></svg>`
     );
 
     function createNicePhotoSvg(index, label, c1, c2, accent) {
@@ -806,13 +986,13 @@
       unreadGrok: 1,
       activeDmId: "dm1",
       user: {
-        name: "مستخدم X",
-        handle: "@x_user",
+        name: "Zaid Al-Noor",
+        handle: "@zaid_noor",
         bio: "مطور واجهات ومحرر محتوى رياضي وتقني.",
         location: "العراق",
         website: "https://x.com",
-        following: 248,
-        followers: 1420,
+        following: 5,
+        followers: 0,
         avatar: defaultAvatar,
         banner: ""
       },
@@ -952,7 +1132,10 @@
     }
 
     function openDrawer() {
-      document.getElementById("drawerAvatar").src = state.user.avatar || defaultAvatar;
+      const avatarUrl = state.user.avatar || defaultAvatar;
+      document.getElementById("drawerAvatar").src = avatarUrl;
+      document.getElementById("drawerSubAvatar1").src = state.posts[0]?.avatar || avatarUrl;
+      document.getElementById("drawerSubAvatar2").src = avatarUrl;
       document.getElementById("drawerName").textContent = state.user.name;
       document.getElementById("drawerHandle").textContent = state.user.handle;
       document.getElementById("drawerFollowing").textContent = state.user.following;
@@ -1061,7 +1244,6 @@
         location: document.getElementById("editLocation").value.trim(),
         website: document.getElementById("editWebsite").value.trim()
       };
-      // Sync user's own posts avatar/name
       state.posts.forEach(p => {
         if (p.handle === state.user.handle) {
           p.author = state.user.name;
