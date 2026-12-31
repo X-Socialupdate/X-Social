@@ -1,217 +1,160 @@
+
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X-Social - تسجيل الدخول</title>
 
-  <meta charset="UTF-8">
+<style>
+* { box-sizing: border-box; }
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #080b12;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-  <title>X-Social | تسجيل الدخول</title>
+.login-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px;
+  background: #141a25;
+  border: 1px solid #293244;
+  border-radius: 18px;
+  text-align: center;
+}
 
-  <link rel="stylesheet" href="style.css">
+.logo {
+  font-size: 55px;
+  color: #2589e8;
+  font-weight: bold;
+}
 
-  <style>
+h1 { font-size: 25px; }
 
-    body {
+.description {
+  color: #aab4c5;
+  margin-bottom: 25px;
+}
 
-      min-height: 100vh;
+input {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: 1px solid #344158;
+  background: #080d17;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
 
-      margin: 0;
+input:focus {
+  border-color: #2589e8;
+}
 
-      background: #080b12;
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #2589e8;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-      color: white;
+.signup {
+  margin-top: 22px;
+  color: #aab4c5;
+}
 
-      font-family: Arial, sans-serif;
+a {
+  color: #55adff;
+  text-decoration: none;
+}
 
-      display: flex;
-
-      justify-content: center;
-
-      align-items: center;
-
-      padding: 20px;
-
-      box-sizing: border-box;
-
-    }
-
-    .login-box {
-
-      width: 100%;
-
-      max-width: 390px;
-
-      background: #141a25;
-
-      border: 1px solid #293244;
-
-      border-radius: 18px;
-
-      padding: 28px;
-
-      box-sizing: border-box;
-
-      text-align: center;
-
-    }
-
-    .logo {
-
-      font-size: 42px;
-
-      font-weight: bold;
-
-      color: #45a9ff;
-
-      margin-bottom: 10px;
-
-    }
-
-    h1 { font-size: 25px; }
-
-    p { color: #aab4c5; }
-
-    input {
-
-      width: 100%;
-
-      box-sizing: border-box;
-
-      padding: 15px;
-
-      margin: 9px 0;
-
-      border-radius: 10px;
-
-      border: 1px solid #344158;
-
-      background: #0b101a;
-
-      color: white;
-
-      font-size: 16px;
-
-      outline: none;
-
-    }
-
-    button {
-
-      width: 100%;
-
-      padding: 15px;
-
-      margin-top: 15px;
-
-      border: 0;
-
-      border-radius: 10px;
-
-      background: #2589e8;
-
-      color: white;
-
-      font-size: 17px;
-
-      font-weight: bold;
-
-      cursor: pointer;
-
-    }
-
-    a { color: #55adff; text-decoration: none; }
-
-    #message { color: #ffb6b6; font-size: 14px; }
-
-  </style>
-
+#message {
+  color: #ffaaaa;
+  font-size: 14px;
+}
+</style>
 </head>
 
 <body>
 
-  <main class="login-box">
+<div class="login-box">
 
-    <div class="logo">X</div>
+  <div class="logo">𝕏</div>
 
-    <h1>مرحباً بك في X-Social</h1>
+  <h1>تسجيل الدخول</h1>
 
-    <p>سجّل الدخول للمتابعة</p>
+  <p class="description">
+    مرحباً بك مجدداً في X-Social
+  </p>
 
-    <form id="loginForm">
+  <form id="loginForm">
 
-      <input
+    <input
+      type="text"
+      id="username"
+      placeholder="اسم المستخدم"
+      autocomplete="username"
+      required
+    >
 
-        id="username"
+    <input
+      type="password"
+      id="password"
+      placeholder="كلمة المرور"
+      autocomplete="current-password"
+      required
+    >
 
-        type="text"
+    <button type="submit">
+      تسجيل الدخول
+    </button>
 
-        placeholder="اسم المستخدم"
+    <p id="message"></p>
 
-        autocomplete="username"
+  </form>
 
-        required
+  <div class="signup">
+    ليس لديك حساب؟
+    <a href="signup.html">إنشاء حساب جديد</a>
+  </div>
 
-      >
+</div>
 
-      <input
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
 
-        id="password"
+  event.preventDefault();
 
-        type="password"
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
 
-        placeholder="كلمة المرور"
+  if (!username || !password) {
+    document.getElementById("message").textContent =
+      "أدخل اسم المستخدم وكلمة المرور";
+    return;
+  }
 
-        autocomplete="current-password"
+  // انتقال تجريبي فقط، دون التحقق من حساب حقيقي.
+  window.location.href = "feed.html";
 
-        required
-
-      >
-
-      <button type="submit">تسجيل الدخول</button>
-
-      <p id="message"></p>
-
-    </form>
-
-    <p>ليس لديك حساب؟
-
-      <a href="signup.html">إنشاء حساب جديد</a>
-
-    </p>
-
-  </main>
-
-  <script>
-
-    document.getElementById("loginForm").addEventListener("submit", function(event) {
-
-      event.preventDefault();
-
-      const username = document.getElementById("username").value.trim();
-
-      const password = document.getElementById("password").value;
-
-      if (!username || !password) {
-
-        document.getElementById("message").textContent =
-
-          "يرجى إدخال اسم المستخدم وكلمة المرور";
-
-        return;
-
-      }
-
-      // انتقال تجريبي فقط، ليس تحققاً حقيقياً من الحساب.
-
-      window.location.href = "feed.html";
-
-    });
-
-  </script>
+});
+</script>
 
 </body>
-
 </html>
