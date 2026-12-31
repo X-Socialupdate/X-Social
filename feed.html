@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>X-Social | الرئيسية</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: #080b12;
+
+  color: #fff;
+
+  font-family: Arial, sans-serif;
+
+}
+
+header {
+
+  background: #141a25;
+
+  border-bottom: 1px solid #293244;
+
+  padding: 17px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+}
+
+.logo { color: #45a9ff; font-size: 27px; font-weight: bold; }
+
+header button, .publish {
+
+  border: 0;
+
+  background: #2589e8;
+
+  color: white;
+
+  padding: 10px 16px;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+}
+
+.container {
+
+  max-width: 650px;
+
+  margin: 25px auto;
+
+  padding: 12px;
+
+}
+
+h2 { font-size: 23px; }
+
+.composer, .post {
+
+  background: #141a25;
+
+  border: 1px solid #293244;
+
+  border-radius: 14px;
+
+  padding: 16px;
+
+  margin-bottom: 15px;
+
+}
+
+textarea {
+
+  width: 100%;
+
+  min-height: 100px;
+
+  resize: vertical;
+
+  background: #0b101a;
+
+  border: 1px solid #344158;
+
+  border-radius: 10px;
+
+  padding: 13px;
+
+  color: white;
+
+  font-size: 16px;
+
+  outline: none;
+
+}
+
+.post-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+
+}
+
+.avatar {
+
+  width: 40px;
+
+  height: 40px;
+
+  border-radius: 50%;
+
+  background: #2589e8;
+
+  display: grid;
+
+  place-items: center;
+
+  font-weight: bold;
+
+}
+
+.post p { line-height: 1.7; white-space: pre-wrap; }
+
+.like {
+
+  background: transparent;
+
+  color: #55adff;
+
+  border: 1px solid #344158;
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">𝕏 X-Social</div>
+
+  <button onclick="logout()">خروج</button>
+
+</header>
+
+<main class="container">
+
+  <h2>الرئيسية</h2>
+
+  <section class="composer">
+
+    <h3>ماذا يحدث؟</h3>
+
+    <textarea id="postText" placeholder="اكتب منشورك هنا..."></textarea>
+
+    <button class="publish" onclick="addPost()">نشر</button>
+
+  </section>
+
+  <section id="posts">
+
+    <article class="post">
+
+      <div class="post-header">
+
+        <div class="avatar">X</div>
+
+        <strong>X-Social</strong>
+
+      </div>
+
+      <p>مرحباً بك في منصتك الاجتماعية الجديدة! 🚀</p>
+
+      <button class="like" onclick="likePost(this)">♡ إعجاب</button>
+
+    </article>
+
+  </section>
+
+</main>
+
+<script>
+
+function addPost() {
+
+  const input = document.getElementById("postText");
+
+  const value = input.value.trim();
+
+  if (!value) {
+
+    alert("اكتب شيئاً قبل النشر");
+
+    return;
+
+  }
+
+  const post = document.createElement("article");
+
+  post.className = "post";
+
+  const header = document.createElement("div");
+
+  header.className = "post-header";
+
+  const avatar = document.createElement("div");
+
+  avatar.className = "avatar";
+
+  avatar.textContent = "X";
+
+  const name = document.createElement("strong");
+
+  name.textContent = "مستخدم X-Social";
+
+  header.append(avatar, name);
+
+  const content = document.createElement("p");
+
+  content.textContent = value;
+
+  const button = document.createElement("button");
+
+  button.className = "like";
+
+  button.textContent = "♡ إعجاب";
+
+  button.onclick = function() { likePost(button); };
+
+  post.append(header, content, button);
+
+  document.getElementById("posts").prepend(post);
+
+  input.value = "";
+
+}
+
+function likePost(button) {
+
+  if (button.dataset.liked === "yes") {
+
+    button.dataset.liked = "no";
+
+    button.textContent = "♡ إعجاب";
+
+  } else {
+
+    button.dataset.liked = "yes";
+
+    button.textContent = "♥ أعجبني";
+
+  }
+
+}
+
+function logout() {
+
+  window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+
+</html>
