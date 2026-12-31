@@ -1,703 +1,160 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>X-Social</title>
-
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
-
 *{box-sizing:border-box}
-
-body{margin:0;background:#05070d;color:#f5f7ff;font-family:Arial,sans-serif}
-
-button,input,textarea{font:inherit}
-
-button{cursor:pointer}
-
+body{
+ margin:0;background:#000;color:#e7e9ea;
+ font-family:Arial,sans-serif;
+}
 header{
-
- height:70px;display:flex;align-items:center;justify-content:space-between;
-
- padding:0 18px;background:#080b13;border-bottom:1px solid #242c3d;
-
- position:sticky;top:0;z-index:5
-
+ position:sticky;top:0;background:#000;
+ border-bottom:1px solid #222;padding:15px;
+ display:flex;justify-content:space-between;
+ align-items:center;z-index:5
 }
-
-.brand{font-size:27px;font-weight:bold;color:#269bff}
-
-.avatar{
-
- width:44px;height:44px;border-radius:50%;background:#263b60;
-
- display:grid;place-items:center;overflow:hidden;flex-shrink:0;
-
- font-size:21px;font-weight:bold
-
+.logo{font-size:25px;font-weight:bold}
+.logo i{font-size:27px}
+.tabs{display:flex;justify-content:space-around;
+ border-bottom:1px solid #222;padding:15px}
+.tabs span{cursor:pointer;color:#aaa}
+.tabs span.active{color:white;border-bottom:3px solid #1d9bf0;padding-bottom:12px}
+main{max-width:650px;margin:auto;border-left:1px solid #222;border-right:1px solid #222;min-height:100vh}
+.composer{display:flex;gap:12px;padding:18px;border-bottom:1px solid #222}
+.avatar{width:45px;height:45px;border-radius:50%;background:#333;display:grid;place-items:center;font-size:20px}
+textarea{background:transparent;color:white;border:0;outline:0;resize:none;width:100%;font-size:18px;padding:10px}
+.actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.actions i{color:#1d9bf0;margin-left:12px;cursor:pointer}
+button{background:#eff3f4;color:#000;border:0;border-radius:25px;padding:10px 20px;font-weight:bold;cursor:pointer}
+.post{padding:18px;border-bottom:1px solid #222}
+.post-head{display:flex;align-items:center;gap:10px}
+.post-name{font-weight:bold}
+.post-user{color:#71767b;font-size:13px}
+.post-content{line-height:1.8;margin:15px 0}
+.post-buttons{display:flex;justify-content:space-around;color:#71767b}
+.post-buttons i{cursor:pointer}
+.post-buttons i:hover{color:#1d9bf0}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#000;border-top:1px solid #222;
+ display:flex;justify-content:space-around;
+ padding:15px 5px;z-index:10
 }
-
-.avatar img{width:100%;height:100%;object-fit:cover}
-
-.layout{max-width:1000px;margin:auto}
-
-.tabs{display:flex;border-bottom:1px solid #273044}
-
-.tabs button{
-
- flex:1;padding:17px 5px;background:transparent;color:#aab5c9;
-
- border:0;border-bottom:3px solid transparent;font-weight:bold
-
-}
-
-.tabs button.active{color:#269bff;border-bottom-color:#269bff}
-
-.page{display:none;padding:15px}
-
+nav i{font-size:22px;cursor:pointer;color:#e7e9ea}
+nav i:hover{color:#1d9bf0}
+.page{display:none;padding:20px}
 .page.active{display:block}
-
-.composer,.post,.profile-card,.notice,.search-box{
-
- background:#111723;border:1px solid #263149;border-radius:16px;
-
- padding:15px;margin-bottom:14px
-
+input{background:#111;border:1px solid #333;padding:13px;color:white;border-radius:10px;width:100%;margin:10px 0}
+@media(min-width:700px){
+ nav{position:fixed;top:70px;bottom:auto;left:calc(50% - 420px);right:auto;width:160px;flex-direction:column;gap:30px;border:0;background:transparent}
+ main{margin-right:auto;margin-left:auto}
 }
-
-.composer-top,.post-head{display:flex;align-items:center;gap:11px}
-
-textarea{
-
- width:100%;height:85px;margin-top:13px;background:#0a0e17;
-
- border:1px solid #303b52;border-radius:12px;color:white;
-
- padding:13px;resize:vertical;outline:none
-
-}
-
-.primary{
-
- background:#168de5;color:white;border:0;border-radius:24px;
-
- padding:11px 23px;font-weight:bold
-
-}
-
-.actions{display:flex;justify-content:space-around;gap:5px;
-
- border-top:1px solid #273044;margin-top:13px;padding-top:12px}
-
-.actions button{background:transparent;border:0;color:#aab5c9;padding:6px}
-
-.actions button.liked{color:#ff4e83}
-
-.post-text{line-height:1.8;white-space:pre-wrap}
-
-.post-media{width:100%;max-height:360px;object-fit:contain;
-
- border-radius:13px;margin-top:12px;background:#05070d}
-
-.muted{color:#8d9ab0;font-size:13px}
-
-.search-input,.edit-input{
-
- width:100%;padding:14px;border-radius:12px;
-
- border:1px solid #303b52;background:#080d16;color:white;
-
- margin:8px 0;outline:none
-
-}
-
-.profile-cover{
-
- height:135px;background:linear-gradient(120deg,#0756a8,#13213e);
-
- border-radius:12px
-
-}
-
-.profile-main{padding:0 12px;margin-top:-27px}
-
-.profile-main .avatar{width:78px;height:78px;border:4px solid #111723}
-
-.profile-stats{display:flex;gap:22px;margin:20px 0}
-
-.profile-stats strong{color:white}
-
-.notice{display:flex;gap:12px;align-items:center}
-
-.notice-icon{font-size:24px;color:#269bff}
-
-.empty{text-align:center;color:#8794aa;padding:35px 10px}
-
-.file-label{
-
- display:inline-block;color:#269bff;padding:10px;cursor:pointer
-
-}
-
-#mediaInput{display:none}
-
-.mobile-nav{
-
- position:fixed;bottom:0;left:0;right:0;height:66px;
-
- background:#080b13;border-top:1px solid #29344a;
-
- display:flex;justify-content:space-around;align-items:center;
-
- z-index:10;padding-bottom:env(safe-area-inset-bottom)
-
-}
-
-.mobile-nav button{
-
- border:0;background:transparent;color:#aab5c9;
-
- font-size:22px;padding:9px
-
-}
-
-.mobile-nav button.active{color:#269bff}
-
-main{padding-bottom:85px}
-
-.profile-button{background:transparent;border:1px solid #52617a;
-
- color:white;padding:9px 13px;border-radius:20px}
-
-@media(min-width:750px){
-
- .layout{max-width:720px;border-left:1px solid #263149;border-right:1px solid #263149;min-height:100vh}
-
- .mobile-nav{max-width:720px;left:50%;transform:translateX(-50%)}
-
-}
-
 </style>
-
 </head>
-
 <body>
-
 <header>
-
- <button onclick="openPage('profile')" class="avatar" id="headerAvatar">X</button>
-
- <div class="brand">𝕏 X-Social</div>
-
- <button onclick="openPage('notifications')" style="background:none;border:0;color:white;font-size:24px">♧</button>
-
+ <div class="logo"><i class="fa-brands fa-x-twitter"></i> X-Social</div>
+ <i class="fa-regular fa-star"></i>
 </header>
-
-<div class="layout">
-
- <div class="tabs">
-
-  <button class="active" data-page="home" onclick="openPage('home')">لك</button>
-
-  <button data-page="following" onclick="openPage('following')">المتابعون</button>
-
- </div>
-
- <main>
-
-  <section class="page active" id="home">
-
-   <div class="composer">
-
-    <div class="composer-top">
-
-     <div class="avatar" id="composerAvatar">X</div>
-
-     <strong id="composerName">مستخدم X-Social</strong>
-
-    </div>
-
-    <textarea id="postText" placeholder="ماذا يخطر في بالك؟"></textarea>
-
-    <div style="display:flex;justify-content:space-between;align-items:center">
-
-     <label class="file-label" for="mediaInput">▧ إضافة صورة أو فيديو</label>
-
-     <input id="mediaInput" type="file" accept="image/*,video/*">
-
-     <button class="primary" onclick="publishPost()">نشر</button>
-
-    </div>
-
-    <div id="mediaPreview"></div>
-
-   </div>
-
-   <div id="feed"></div>
-
-  </section>
-
-  <section class="page" id="following">
-
-   <h2>المنشورات</h2>
-
-   <div id="followingFeed"></div>
-
-  </section>
-
-  <section class="page" id="search">
-
-   <h2>البحث</h2>
-
-   <div class="search-box">
-
-    <input class="search-input" id="searchInput"
-
-      placeholder="ابحث عن منشور أو اسم مستخدم..."
-
-      oninput="searchPosts()">
-
-   </div>
-
-   <div id="searchResults" class="empty">اكتب كلمة للبحث.</div>
-
-  </section>
-
-  <section class="page" id="notifications">
-
-   <h2>الإشعارات</h2>
-
-   <div id="notificationsList" class="empty">لا توجد إشعارات حالياً.</div>
-
-  </section>
-
-  <section class="page" id="profile">
-
-   <div class="profile-card">
-
-    <div class="profile-cover"></div>
-
-    <div class="profile-main">
-
-     <div class="avatar" id="profileAvatar">X</div>
-
-     <div style="text-align:left;margin-top:-43px">
-
-      <button class="profile-button" onclick="editProfile()">تعديل الملف الشخصي</button>
-
+<main>
+ <section id="home" class="page active">
+  <div class="tabs">
+   <span class="active">لك</span>
+   <span>المتابَعون</span>
+  </div>
+  <div class="composer">
+   <div class="avatar"><i class="fa-regular fa-user"></i></div>
+   <div style="flex:1">
+    <textarea id="postText" rows="2" placeholder="ماذا يحدث؟"></textarea>
+    <div class="actions">
+     <div>
+      <i class="fa-regular fa-image"></i>
+      <i class="fa-solid fa-gift"></i>
+      <i class="fa-regular fa-face-smile"></i>
      </div>
-
-     <h2 id="profileName">مستخدم X-Social</h2>
-
-     <div class="muted" id="profileUsername">@user</div>
-
-     <p id="profileBio">مرحباً بك في ملفي الشخصي.</p>
-
-     <div class="profile-stats">
-
-      <span><strong id="profilePostsCount">0</strong> المنشورات</span>
-
-      <span><strong>0</strong> المتابعون</span>
-
-      <span><strong>0</strong> أتابع</span>
-
-     </div>
-
+     <button onclick="publishPost()">نشر</button>
     </div>
-
    </div>
-
-   <h3>منشوراتي</h3>
-
-   <div id="myPosts"></div>
-
-  </section>
-
+  </div>
+  <div id="posts"></div>
+ </section>
+ <section id="search" class="page">
+  <h2>استكشاف</h2>
+  <input placeholder="ابحث في X-Social" oninput="searchPosts(this.value)">
+  <div id="searchResults"></div>
+ </section>
+ <section id="notifications" class="page">
+  <h2>الإشعارات</h2>
+  <p style="color:#71767b">لا توجد إشعارات حالياً</p>
+ </section>
+ <section id="profile" class="page">
+  <h2>الملف الشخصي</h2>
+  <div class="avatar"><i class="fa-regular fa-user"></i></div>
+  <h3 id="profileName">مستخدم X-Social</h3>
+  <p style="color:#71767b">@user</p>
+  <p>مرحباً بك في X-Social</p>
+ </section>
 </main>
-
-</div>
-
-<nav class="mobile-nav">
-
- <button class="active" data-page="home" onclick="openPage('home')">⌂</button>
-
- <button data-page="search" onclick="openPage('search')">⌕</button>
-
- <button onclick="newPost()" style="color:#269bff;font-size:29px">＋</button>
-
- <button data-page="notifications" onclick="openPage('notifications')">♧</button>
-
- <button data-page="profile" onclick="openPage('profile')">♙</button>
-
+<nav>
+ <i class="fa-solid fa-house" onclick="showPage('home')"></i>
+ <i class="fa-solid fa-magnifying-glass" onclick="showPage('search')"></i>
+ <i class="fa-solid fa-plus" onclick="document.getElementById('postText').focus();showPage('home')"></i>
+ <i class="fa-regular fa-bell" onclick="showPage('notifications')"></i>
+ <i class="fa-regular fa-user" onclick="showPage('profile')"></i>
 </nav>
-
 <script>
-
-const STORAGE_KEY="xsocial_demo_posts_v1";
-
-const PROFILE_KEY="xsocial_demo_profile_v1";
-
-const NOTICE_KEY="xsocial_demo_notices_v1";
-
-let profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null")||{
-
- name:"مستخدم X-Social",username:"user",bio:"مرحباً بك في ملفي الشخصي.",avatar:""
-
-};
-
-let posts=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-
-let notices=JSON.parse(localStorage.getItem(NOTICE_KEY)||"[]");
-
-let selectedMedia=null;
-
+let posts=JSON.parse(localStorage.getItem('xsocial_posts')||'[]');
 function save(){
-
- localStorage.setItem(STORAGE_KEY,JSON.stringify(posts));
-
- localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));
-
- localStorage.setItem(NOTICE_KEY,JSON.stringify(notices));
-
+ localStorage.setItem('xsocial_posts',JSON.stringify(posts));
 }
-
-function avatarHTML(){
-
- return profile.avatar
-
- ? '<img src="'+profile.avatar+'" alt="الصورة الشخصية">'
-
- : escapeHTML((profile.name||"X").charAt(0).toUpperCase());
-
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
 }
-
-function escapeHTML(s){
-
- return String(s).replace(/[&<>"']/g,c=>({
-
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-
- })[c]);
-
-}
-
-function openPage(id){
-
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-
- const page=document.getElementById(id);
-
- if(page)page.classList.add("active");
-
- document.querySelectorAll(".mobile-nav button,.tabs button")
-
- .forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-
- if(id==="profile")renderProfile();
-
- if(id==="notifications")renderNotifications();
-
- if(id==="following")renderFollowing();
-
-}
-
-function newPost(){
-
- openPage("home");
-
- document.getElementById("postText").focus();
-
-}
-
 function publishPost(){
-
- const text=document.getElementById("postText").value.trim();
-
- if(!text&&!selectedMedia)return alert("اكتب منشوراً أو أضف صورة أو فيديو.");
-
- const post={
-
- id:Date.now(),name:profile.name,username:profile.username,
-
- text,media:selectedMedia,likes:[],comments:[]
-
- };
-
- posts.unshift(post);
-
- save();
-
- document.getElementById("postText").value="";
-
- selectedMedia=null;
-
- document.getElementById("mediaPreview").innerHTML="";
-
- renderFeed();
-
- renderProfile();
-
+ const input=document.getElementById('postText');
+ const value=input.value.trim();
+ if(!value)return alert('اكتب منشوراً أولاً');
+ posts.unshift({text:value,likes:0});
+ save();input.value='';renderPosts();
 }
-
-document.getElementById("mediaInput").addEventListener("change",e=>{
-
- const file=e.target.files[0];
-
- if(!file)return;
-
- if(file.size>1500000){
-
-  alert("اختر ملفاً أصغر من 1.5 ميغابايت في هذا النموذج التجريبي.");
-
-  e.target.value="";return;
-
- }
-
- const reader=new FileReader();
-
- reader.onload=()=>{
-
-  selectedMedia={type:file.type.startsWith("video/")?"video":"image",src:reader.result};
-
-  document.getElementById("mediaPreview").innerHTML=
-
-   selectedMedia.type==="image"
-
-   ?'<img class="post-media" src="'+reader.result+'">'
-
-   :'<video class="post-media" controls src="'+reader.result+'"></video>';
-
- };
-
- reader.readAsDataURL(file);
-
-});
-
-function renderPost(p){
-
- const media=p.media
-
- ?(p.media.type==="video"
-
- ?'<video class="post-media" controls src="'+p.media.src+'"></video>'
-
- :'<img class="post-media" src="'+p.media.src+'">'):"";
-
- const liked=p.likes.includes(profile.username);
-
- return `
-
- <article class="post">
-
+function likePost(index){
+ posts[index].likes++;
+ save();renderPosts();
+}
+function renderPosts(){
+ document.getElementById('posts').innerHTML=posts.map((p,i)=>`
+ <div class="post">
   <div class="post-head">
-
-   <div class="avatar">${escapeHTML(p.name.charAt(0))}</div>
-
-   <div><strong>${escapeHTML(p.name)}</strong><div class="muted">@${escapeHTML(p.username)}</div></div>
-
+   <div class="avatar"><i class="fa-regular fa-user"></i></div>
+   <div><div class="post-name">مستخدم X-Social</div>
+   <div class="post-user">@user</div></div>
   </div>
-
-  ${p.text?'<p class="post-text">'+escapeHTML(p.text)+'</p>':""}
-
-  ${media}
-
-  <div class="actions">
-
-   <button class="${liked?"liked":""}" onclick="toggleLike(${p.id})">♥ ${p.likes.length}</button>
-
-   <button onclick="commentPost(${p.id})">♧ ${p.comments.length}</button>
-
-   <button onclick="sharePost(${p.id})">↗ مشاركة</button>
-
-   ${p.username===profile.username?'<button onclick="deletePost('+p.id+')">حذف</button>':""}
-
+  <div class="post-content">${escapeHTML(p.text)}</div>
+  <div class="post-buttons">
+   <i class="fa-regular fa-comment"></i>
+   <i class="fa-solid fa-heart" onclick="likePost(${i})"></i>
+   <span>${p.likes}</span>
+   <i class="fa-solid fa-share"></i>
   </div>
-
-  ${p.comments.length?'<div class="muted">آخر تعليق: '+escapeHTML(p.comments[p.comments.length-1].text)+'</div>':""}
-
- </article>`;
-
+ </div>`).join('');
 }
-
-function renderFeed(){
-
- document.getElementById("feed").innerHTML=posts.length
-
- ?posts.map(renderPost).join("")
-
- :'<div class="empty">لا توجد منشورات بعد. كن أول من ينشر!</div>';
-
+function escapeHTML(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
-
-function renderFollowing(){
-
- document.getElementById("followingFeed").innerHTML=
-
- '<div class="empty">ستظهر هنا منشورات الحسابات التي تتابعها بعد إضافة نظام المتابعة.</div>';
-
+function searchPosts(value){
+ const results=posts.filter(p=>p.text.toLowerCase().includes(value.toLowerCase()));
+ document.getElementById('searchResults').innerHTML=results.map(p=>
+ `<div class="post">${escapeHTML(p.text)}</div>`).join('');
 }
-
-function toggleLike(id){
-
- const p=posts.find(x=>x.id===id);if(!p)return;
-
- const i=p.likes.indexOf(profile.username);
-
- if(i>=0)p.likes.splice(i,1);
-
- else{
-
-  p.likes.push(profile.username);
-
-  if(p.username!==profile.username){
-
-   notices.unshift({text:profile.name+" أعجب بمنشورك",time:"الآن"});
-
-  }
-
- }
-
- save();renderFeed();renderProfile();renderNotifications();
-
-}
-
-function commentPost(id){
-
- const p=posts.find(x=>x.id===id);if(!p)return;
-
- const text=prompt("اكتب تعليقك:");
-
- if(!text||!text.trim())return;
-
- p.comments.push({name:profile.name,text:text.trim()});
-
- if(p.username!==profile.username){
-
-  notices.unshift({text:profile.name+" علّق على منشورك",time:"الآن"});
-
- }
-
- save();renderFeed();renderProfile();renderNotifications();
-
-}
-
-function deletePost(id){
-
- if(!confirm("هل تريد حذف المنشور؟"))return;
-
- posts=posts.filter(p=>p.id!==id);
-
- save();renderFeed();renderProfile();
-
-}
-
-function sharePost(id){
-
- const url=location.href+"#post-"+id;
-
- if(navigator.share){
-
-  navigator.share({title:"X-Social",url}).catch(()=>{});
-
- }else if(navigator.clipboard){
-
-  navigator.clipboard.writeText(url).then(()=>alert("تم نسخ رابط الصفحة."));
-
- }else alert(url);
-
-}
-
-function searchPosts(){
-
- const q=document.getElementById("searchInput").value.trim().toLowerCase();
-
- const results=posts.filter(p=>
-
-  p.text.toLowerCase().includes(q)||
-
-  p.name.toLowerCase().includes(q)||
-
-  p.username.toLowerCase().includes(q)
-
- );
-
- document.getElementById("searchResults").innerHTML=!q
-
- ?'<div class="empty">اكتب كلمة للبحث.</div>'
-
- :results.length?results.map(renderPost).join("")
-
- :'<div class="empty">لا توجد نتائج.</div>';
-
-}
-
-function renderNotifications(){
-
- document.getElementById("notificationsList").innerHTML=notices.length
-
- ?notices.map(n=>'<div class="notice"><span class="notice-icon">♡</span><div>'+escapeHTML(n.text)+'<div class="muted">'+escapeHTML(n.time)+'</div></div></div>').join("")
-
- :'<div class="empty">لا توجد إشعارات حالياً.</div>';
-
-}
-
-function renderProfile(){
-
- document.getElementById("profileName").textContent=profile.name;
-
- document.getElementById("profileUsername").textContent="@"+profile.username;
-
- document.getElementById("profileBio").textContent=profile.bio;
-
- document.getElementById("profileAvatar").innerHTML=avatarHTML();
-
- document.getElementById("headerAvatar").innerHTML=avatarHTML();
-
- document.getElementById("composerAvatar").innerHTML=avatarHTML();
-
- document.getElementById("composerName").textContent=profile.name;
-
- const mine=posts.filter(p=>p.username===profile.username);
-
- document.getElementById("profilePostsCount").textContent=mine.length;
-
- document.getElementById("myPosts").innerHTML=mine.length
-
- ?mine.map(renderPost).join("")
-
- :'<div class="empty">لم تنشر أي منشورات بعد.</div>';
-
-}
-
-function editProfile(){
-
- const name=prompt("الاسم:",profile.name);if(name===null)return;
-
- const username=prompt("اسم المستخدم:",profile.username);if(username===null)return;
-
- const bio=prompt("النبذة:",profile.bio);if(bio===null)return;
-
- if(!name.trim()||!username.trim())return alert("الاسم واليوزر مطلوبان.");
-
- profile.name=name.trim();
-
- profile.username=username.trim().replace(/^@/,"");
-
- profile.bio=bio.trim();
-
- save();renderProfile();renderFeed();
-
-}
-
-renderFeed();renderProfile();renderNotifications();
-
+renderPosts();
 </script>
-
 </body>
-
 </html>
