@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>X - تسجيل الدخول</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: #000;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+}
+
+.login-box {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    padding: 35px 25px;
+
+    background: #080808;
+
+    border: 1px solid #252525;
+
+    border-radius: 22px;
+
+    text-align: center;
+
+}
+
+.logo {
+
+    font-size: 65px;
+
+    margin-bottom: 15px;
+
+}
+
+h1 {
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+
+}
+
+.subtitle {
+
+    color: #71767b;
+
+    margin-bottom: 30px;
+
+}
+
+label {
+
+    display: block;
+
+    text-align: right;
+
+    margin: 18px 0 8px;
+
+}
+
+input {
+
+    width: 100%;
+
+    padding: 16px;
+
+    background: #111;
+
+    color: white;
+
+    border: 1px solid #333;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    font-size: 16px;
+
+}
+
+input:focus {
+
+    border-color: #1d9bf0;
+
+}
+
+button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    background: #1d9bf0;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    margin-top: 25px;
+
+    cursor: pointer;
+
+}
+
+.signup {
+
+    margin-top: 25px;
+
+    color: #71767b;
+
+}
+
+.signup a {
+
+    color: #1d9bf0;
+
+    text-decoration: none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<div class="logo">𝕏</div>
+
+<h1>مرحباً بك في X</h1>
+
+<p class="subtitle">منصتك للتواصل ومشاركة الأفكار</p>
+
+<form id="loginForm">
+
+<label>البريد الإلكتروني</label>
+
+<input
+
+type="email"
+
+id="email"
+
+placeholder="أدخل بريدك الإلكتروني"
+
+required
+
+>
+
+<label>كلمة المرور</label>
+
+<input
+
+type="password"
+
+id="password"
+
+placeholder="أدخل كلمة المرور"
+
+required
+
+>
+
+<button type="submit">تسجيل الدخول</button>
+
+</form>
+
+<div class="signup">
+
+ليس لديك حساب؟
+
+<a href="signup.html">إنشاء حساب جديد</a>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm")
+
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("واجهة الدخول جاهزة. سيتم ربط نظام الحسابات في المرحلة القادمة.");
+
+});
+
+</script>
+
+</body>
+
+</html>
