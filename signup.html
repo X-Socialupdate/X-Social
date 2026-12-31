@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>X - إنشاء حساب</title>
+
+<style>
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    background: #000;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+.signup-box {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    background: #080808;
+
+    border: 1px solid #252525;
+
+    border-radius: 22px;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+}
+
+.logo {
+
+    font-size: 60px;
+
+    margin-bottom: 10px;
+
+}
+
+h1 {
+
+    font-size: 27px;
+
+}
+
+.subtitle {
+
+    color: #71767b;
+
+    margin-bottom: 25px;
+
+}
+
+label {
+
+    display: block;
+
+    text-align: right;
+
+    margin: 15px 0 8px;
+
+}
+
+input {
+
+    width: 100%;
+
+    padding: 15px;
+
+    background: #111;
+
+    color: white;
+
+    border: 1px solid #333;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    font-size: 15px;
+
+}
+
+input:focus {
+
+    border-color: #1d9bf0;
+
+}
+
+button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-top: 25px;
+
+    background: #1d9bf0;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+.login-link {
+
+    margin-top: 25px;
+
+    color: #71767b;
+
+}
+
+a {
+
+    color: #1d9bf0;
+
+    text-decoration: none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="signup-box">
+
+<div class="logo">𝕏</div>
+
+<h1>إنشاء حساب جديد</h1>
+
+<p class="subtitle">انضم إلى مجتمع X</p>
+
+<form id="signupForm">
+
+<label>الاسم الكامل</label>
+
+<input type="text" id="name"
+
+placeholder="اسمك" required maxlength="60">
+
+<label>اسم المستخدم</label>
+
+<input type="text" id="username"
+
+placeholder="@username" required maxlength="30">
+
+<label>البريد الإلكتروني</label>
+
+<input type="email" id="email"
+
+placeholder="example@email.com" required>
+
+<label>كلمة المرور</label>
+
+<input type="password" id="password"
+
+placeholder="كلمة مرور قوية" required minlength="8">
+
+<button type="submit">إنشاء حساب</button>
+
+</form>
+
+<div class="login-link">
+
+لديك حساب بالفعل؟
+
+<a href="login.html">تسجيل الدخول</a>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("signupForm")
+
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("تم تجهيز نموذج التسجيل. سيتم تفعيل إنشاء الحسابات وربط قاعدة البيانات لاحقاً.");
+
+});
+
+</script>
+
+</body>
+
+</html>
