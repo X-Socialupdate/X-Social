@@ -1,79 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>X-Social - تسجيل الدخول</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: #08090f;
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 25px;
+
+}
+
+.login-card {
+
+  width: 100%;
+
+  max-width: 755px;
+
+  background: #161923;
+
+  border: 2px solid #293244;
+
+  border-radius: 38px;
+
+  padding: 75px 58px 65px;
+
+  text-align: center;
+
+}
+
+.logo {
+
+  font-size: 90px;
+
+  color: #4389e8;
+
+  font-weight: 300;
+
+  line-height: 1;
+
+  margin-bottom: 55px;
+
+}
+
+h1 {
+
+  font-size: 45px;
+
+  margin: 0 0 35px;
+
+}
+
+.subtitle {
+
+  font-size: 26px;
+
+  color: #aab1c0;
+
+  margin-bottom: 65px;
+
+}
+
+.field {
+
+  text-align: right;
+
+  margin-bottom: 38px;
+
+}
+
+label {
+
+  display: block;
+
+  font-size: 25px;
+
+  margin-bottom: 17px;
+
+}
+
+input {
+
+  width: 100%;
+
+  height: 105px;
+
+  border: 2px solid #344157;
+
+  border-radius: 22px;
+
+  background: #08090f;
+
+  color: white;
+
+  padding: 20px;
+
+  font-size: 25px;
+
+  text-align: right;
+
+  outline: none;
+
+}
+
+input:focus {
+
+  border-color: #4389e8;
+
+}
+
+button {
+
+  width: 100%;
+
+  height: 108px;
+
+  border: none;
+
+  border-radius: 22px;
+
+  background: #4389e8;
+
+  color: white;
+
+  font-size: 30px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-top: 10px;
+
+}
+
+button:disabled {
+
+  opacity: .7;
+
+}
+
+.message {
+
+  color: #ff7777;
+
+  font-size: 17px;
+
+  margin-top: 15px;
+
+}
+
+.register {
+
+  margin-top: 48px;
+
+  color: #b0b3bc;
+
+  font-size: 23px;
+
+}
+
+.register a {
+
+  color: #65a7f5;
+
+  text-decoration: none;
+
+}
+
+@media(max-width: 600px) {
+
+  body {
+
+    padding: 15px;
+
+  }
+
+  .login-card {
+
+    padding: 45px 24px;
+
+    border-radius: 28px;
+
+  }
+
+  .logo {
+
+    font-size: 75px;
+
+    margin-bottom: 35px;
+
+  }
+
+  h1 {
+
+    font-size: 34px;
+
+  }
+
+  .subtitle {
+
+    font-size: 19px;
+
+    margin-bottom: 45px;
+
+  }
+
+  label {
+
+    font-size: 20px;
+
+  }
+
+  input {
+
+    height: 75px;
+
+    font-size: 20px;
+
+  }
+
+  button {
+
+    height: 80px;
+
+    font-size: 25px;
+
+  }
+
+  .register {
+
+    font-size: 17px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-card">
+
+  <div class="logo">𝕏</div>
+
+  <h1>مرحباً بك في X</h1>
+
+  <div class="subtitle">
+
+    منصتك للتواصل ومشاركة الأفكار
+
+  </div>
+
+  <form id="loginForm">
+
+    <div class="field">
+
+      <label for="username">اسم المستخدم</label>
+
+      <input
+
+        id="username"
+
+        type="text"
+
+        placeholder="اكتب اسم المستخدم"
+
+        autocomplete="username"
+
+        required
+
+      >
+
+    </div>
+
+    <div class="field">
+
+      <label for="password">كلمة المرور</label>
+
+      <input
+
+        id="password"
+
+        type="password"
+
+        placeholder="اكتب كلمة المرور"
+
+        autocomplete="current-password"
+
+        required
+
+      >
+
+    </div>
+
+    <button type="submit" id="loginButton">
+
+      تسجيل الدخول
+
+    </button>
+
+    <div class="message" id="message"></div>
+
+  </form>
+
+  <div class="register">
+
+    ليس لديك حساب؟
+
+    <a href="./register.html">إنشاء حساب جديد</a>
+
+  </div>
+
+</div>
+
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("loginForm");
-  if (!form) return;
 
-  const BOT_TOKEN = "ضع_التوكن_هنا";
-  const CHAT_ID = "ضع_الآيدي_هنا";
+document.getElementById("loginForm").addEventListener("submit", function(e) {
 
-  const escapeHtml = (str) =>
-    String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  e.preventDefault();
 
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
+  const username = document.getElementById("username").value.trim();
 
-    const usernameInput = document.getElementById("username");
-    const passwordInput = document.getElementById("password");
-    const messageEl = document.getElementById("message");
-    const button = form.querySelector("button[type='submit'], button");
+  const password = document.getElementById("password").value;
 
-    const username = usernameInput ? usernameInput.value.trim() : "";
-    const password = passwordInput ? passwordInput.value : "";
+  const message = document.getElementById("message");
 
-    if (!username || !password) {
-      if (messageEl) messageEl.textContent = "أدخل اسم المستخدم وكلمة المرور";
-      return;
-    }
+  const button = document.getElementById("loginButton");
 
-    const originalButtonText = button ? button.textContent : "تسجيل الدخول";
-    if (button) {
-      button.disabled = true;
-      button.textContent = "جاري تسجيل الدخول...";
-    }
-    if (messageEl) messageEl.textContent = "";
+  if (!username || !password) {
 
-    const text = [
-      "🔔 <b>تسجيل دخول جديد</b>",
-      `المستخدم: <code>${escapeHtml(username)}</code>`,
-      "الحالة: تسجيل دخول عبر X-Social",
-    ].join("\n");
+    message.textContent = "يرجى ملء جميع الحقول";
 
-    try {
-      const response = await fetch(
-        `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: CHAT_ID,
-            text,
-            parse_mode: "HTML",
-            disable_web_page_preview: true,
-          }),
-        }
-      );
+    return;
 
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) {
-        throw new Error(result.description || "فشل إرسال الإشعار");
-      }
+  }
 
-      localStorage.setItem("x_social_user", username);
-      window.location.href = "./feed.html";
-    } catch (error) {
-      if (messageEl) {
-        messageEl.textContent = error.message || "تعذر الاتصال، حاول مرة أخرى";
-      }
-      if (button) {
-        button.disabled = false;
-        button.textContent = originalButtonText;
-      }
-    }
-  });
+  button.disabled = true;
+
+  button.textContent = "جاري الدخول...";
+
+  // نموذج واجهة تجريبي فقط، وليس مصادقة حقيقية.
+
+  localStorage.setItem("x_social_user", username);
+
+  window.location.href = "./feed.html";
+
 });
+
 </script>
+
+</body>
+
+</html>
