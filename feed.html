@@ -943,6 +943,10 @@
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
+    // --- إضافات ربط منشورات المالك واللايك بالـ API (بدون حذف أي شيء سابق) ---
+    const API_BASE_URL = "https://YOUR-API-DOMAIN.example.com";
+    const OWNER_HANDLE = "@zaid_noor";
+
     const STORAGE_KEY = "x_clone_state_v3";
 
     const defaultAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -1112,6 +1116,51 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
+    function getCurrentViewerId() {
+      return state.user?.handle || "guest";
+    }
+
+    async function syncOwnerPostsFromApi() {
+      if (!API_BASE_URL || API_BASE_URL.includes("YOUR-API-DOMAIN")) return;
+      try {
+        const viewerId = encodeURIComponent(getCurrentViewerId());
+        const res = await fetch(`${API_BASE_URL}/api/posts?userId=${viewerId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.posts)) return;
+
+        const mapped = data.posts.map((p) => ({
+          id: String(p.id),
+          author: state.user.name || "Owner",
+          handle: OWNER_HANDLE,
+          avatar: state.user.avatar || defaultAvatar,
+          verified: true,
+          following: true,
+          time: "الآن",
+          text: p.content || "",
+          mediaType: null,
+          mediaUrl: null,
+          muted: true,
+          replies: 0,
+          reposts: 0,
+          likes: Number(p.likesCount) || 0,
+          views: "1",
+          liked: Boolean(p.likedByMe),
+          reposted: false,
+          bookmarked: false,
+          comments: []
+        }));
+
+        const existingIds = new Set(state.posts.map((x) => x.id));
+        const newOnly = mapped.filter((x) => !existingIds.has(x.id));
+        if (newOnly.length) {
+          state.posts = [...newOnly, ...state.posts];
+          saveState();
+          render();
+        }
+      } catch {}
+    }
+
     function applyTheme() {
       document.body.classList.toggle("dim", state.theme === "dim");
     }
@@ -1166,6 +1215,7 @@
       saveState();
       document.querySelector(".bottom-nav").style.display = "flex";
       render();
+      syncOwnerPostsFromApi();
     }
 
     function switchTab(tab) {
@@ -1306,7 +1356,7 @@
       render();
     }
 
-    function toggleAction(id, key) {
+    async function toggleAction(id, key) {
       const post = state.posts.find(p => p.id === id);
       if (!post) return;
       post[key] = !post[key];
@@ -1314,6 +1364,26 @@
       if (key === "reposted") post.reposts += post.reposted ? 1 : -1;
       saveState();
       render();
+
+      if (key === "liked" && API_BASE_URL && !API_BASE_URL.includes("YOUR-API-DOMAIN")) {
+        try {
+          const res = await fetch(`${API_BASE_URL}/api/posts/${encodeURIComponent(id)}/like`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: getCurrentViewerId(),
+              username: state.user?.name || "User"
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.liked === "boolean") post.liked = data.liked;
+            if (typeof data.likesCount === "number") post.likes = data.likesCount;
+            saveState();
+            render();
+          }
+        } catch {}
+      }
     }
 
     function toggleMute(id, ev) {
@@ -1680,6 +1750,7 @@
     });
 
     render();
+    syncOwnerPostsFromApi();
   </script>
 </body>
 </html>
