@@ -4,12 +4,62 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>إرسال البيانات</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    form {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 14px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    input, button {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    input {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    input::placeholder { color: #94a3b8; }
+    button {
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { background: #1d4ed8; }
+    #status {
+      margin: 4px 0 0;
+      min-height: 24px;
+      font-size: 15px;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
   <form id="sendForm">
     <input type="text" id="name" placeholder="الاسم" required />
-    <input type="number" id="age" placeholder="العمر" required />
+    <input type="number" id="age" placeholder="العمر" min="1" max="120" required />
     <input type="text" id="area" placeholder="المنطقة" required />
     <button type="submit">إرسال</button>
     <p id="status"></p>
@@ -21,19 +71,23 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      statusEl.textContent = "جاري الإرسال...";
 
-      const payload = {
-        name: document.getElementById("name").value.trim(),
-        age: document.getElementById("age").value.trim(),
-        area: document.getElementById("area").value.trim(),
-      };
+      const name = document.getElementById("name").value.trim();
+      const ageNum = Number(document.getElementById("age").value);
+      const area = document.getElementById("area").value.trim();
+
+      if (!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
+        statusEl.textContent = "يرجى إدخال عمر صحيح بين 1 و 120";
+        return;
+      }
+
+      statusEl.textContent = "جاري الإرسال...";
 
       try {
         const res = await fetch("https://x-social-zeta.vercel.app/api/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ name, age: ageNum, area }),
         });
 
         if (!res.ok) {
@@ -42,7 +96,6 @@
         }
 
         statusEl.textContent = "تم الإرسال بنجاح ✅";
-        form.reset();
       } catch {
         statusEl.textContent = "تعذر الاتصال بالخادم";
       }
