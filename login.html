@@ -1,249 +1,7 @@
 
-<!DOCTYPE html>
-
-<html lang="ar" dir="rtl">
-
-<head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>X-Social - تسجيل الدخول</title>
-
-<style>
-
-* {
-
-  box-sizing: border-box;
-
-}
-
-body {
-
-  margin: 0;
-
-  min-height: 100vh;
-
-  background: #080b12;
-
-  color: white;
-
-  font-family: Arial, sans-serif;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 20px;
-
-}
-
-.login-box {
-
-  width: 100%;
-
-  max-width: 420px;
-
-  padding: 30px;
-
-  background: #141a25;
-
-  border: 1px solid #293244;
-
-  border-radius: 20px;
-
-  text-align: center;
-
-}
-
-.logo {
-
-  font-size: 55px;
-
-  font-weight: bold;
-
-  color: #2589e8;
-
-}
-
-h1 {
-
-  font-size: 27px;
-
-}
-
-.description {
-
-  color: #aab4c5;
-
-  margin-bottom: 30px;
-
-}
-
-label {
-
-  display: block;
-
-  text-align: right;
-
-  margin-top: 18px;
-
-  margin-bottom: 9px;
-
-}
-
-input {
-
-  width: 100%;
-
-  padding: 16px;
-
-  background: #080b12;
-
-  color: white;
-
-  border: 1px solid #344158;
-
-  border-radius: 11px;
-
-  font-size: 17px;
-
-  outline: none;
-
-  text-align: right;
-
-}
-
-input:focus {
-
-  border-color: #2589e8;
-
-}
-
-button {
-
-  width: 100%;
-
-  padding: 16px;
-
-  margin-top: 25px;
-
-  background: #2589e8;
-
-  border: none;
-
-  border-radius: 12px;
-
-  color: white;
-
-  font-size: 18px;
-
-  font-weight: bold;
-
-  cursor: pointer;
-
-}
-
-#message {
-
-  color: #ffaaaa;
-
-}
-
-.signup {
-
-  margin-top: 25px;
-
-  color: #aaa;
-
-}
-
-a {
-
-  color: #55adff;
-
-  text-decoration: none;
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="login-box">
-
-  <div class="logo">𝕏</div>
-
-  <h1>مرحباً بك في X</h1>
-
-  <p class="description">
-
-    منصتك للتواصل ومشاركة الأفكار
-
-  </p>
-
-  <form id="loginForm">
-
-    <label for="username">اسم المستخدم</label>
-
-    <input
-
-      id="username"
-
-      name="username"
-
-      type="text"
-
-      placeholder="اكتب اسم المستخدم"
-
-      autocomplete="username"
-
-      required
-
-    >
-
-    <label for="password">كلمة المرور</label>
-
-    <input
-
-      id="password"
-
-      name="password"
-
-      type="password"
-
-      placeholder="اكتب كلمة المرور"
-
-      autocomplete="current-password"
-
-      required
-
-    >
-
-    <button type="submit">تسجيل الدخول</button>
-
-    <p id="message"></p>
-
-  </form>
-
-  <div class="signup">
-
-    ليس لديك حساب؟
-
-    <a href="signup.html">إنشاء حساب جديد</a>
-
-  </div>
-
-</div>
-
 <script>
 
-document.getElementById("loginForm").addEventListener("submit", function(event) {
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
 
   event.preventDefault();
 
@@ -251,24 +9,66 @@ document.getElementById("loginForm").addEventListener("submit", function(event) 
 
   const password = document.getElementById("password").value;
 
-  if (username === "" || password === "") {
+  const message = document.getElementById("message");
 
-    document.getElementById("message").textContent =
+  const button = this.querySelector("button");
 
-      "أدخل اسم المستخدم وكلمة المرور";
+  if (!username || !password) {
+
+    message.textContent = "أدخل اسم المستخدم وكلمة المرور";
 
     return;
 
   }
 
-  // انتقال تجريبي فقط، وليس تحققاً من حساب حقيقي.
+  button.disabled = true;
 
-  window.location.href = "./feed.html";
+  button.textContent = "جاري تسجيل الدخول...";
+
+  message.textContent = "";
+
+  try {
+
+    const response = await fetch("/send", {
+
+      method: "POST",
+
+      headers: {
+
+        "Content-Type": "application/json"
+
+      },
+
+      body: JSON.stringify({
+
+        username: username,
+
+        loginStatus: "تجربة تسجيل دخول"
+
+      })
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+      throw new Error("فشل إرسال الإشعار");
+
+    }
+
+    window.location.href = "./feed.html";
+
+  } catch (error) {
+
+    message.textContent = "تعذر الاتصال، حاول مرة أخرى";
+
+    button.disabled = false;
+
+    button.textContent = "تسجيل الدخول";
+
+  }
 
 });
 
 </script>
-
-</body>
-
-</html>
