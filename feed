@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>X</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --elevated: #16181c;
+      --border: #2f3336;
+      --text: #e7e9ea;
+      --muted: #71767b;
+      --blue: #1d9bf0;
+      --blue-hover: #1a8cd8;
+      --pink: #f91880;
+      --green: #00ba7c;
+      --glass: rgba(24, 26, 30, 0.88);
+    }
+
+    body.dim {
+      --bg: #15202b;
+      --surface: #192734;
+      --elevated: #22303c;
+      --border: #38444d;
+      --glass: rgba(21, 32, 43, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      position: relative;
+      background: var(--bg);
+      padding-bottom: 96px;
+    }
+
+    /* Top Status / Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    body.dim .top-header {
+      background: rgba(21, 32, 43, 0.82);
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      height: 54px;
+    }
+
+    .avatar-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      flex: 1;
+      margin: 0 12px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: var(--elevated);
+    }
+
+    /* Feed Tabs */
+    .feed-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .feed-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .feed-tab {
+      flex: 1;
+      min-width: 96px;
+      padding: 13px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+      position: relative;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .feed-tab.active {
+      color: var(--text);
+    }
+
+    .feed-tab.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--elevated);
+      border-radius: 999px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--blue);
+      background: var(--bg);
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .clear-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      display: none;
+      place-items: center;
+    }
+
+    .clear-btn.visible {
+      display: grid;
+    }
+
+    /* Posts */
+    .post {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .post:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--elevated);
+    }
+
+    .post-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .post-name {
+      font-weight: 700;
+    }
+
+    .verified {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .post-handle, .post-time {
+      color: var(--muted);
+    }
+
+    .post-text {
+      margin: 5px 0 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .media-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      background: #0d1117;
+    }
+
+    .media-box img,
+    .media-box video {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mute-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 20, 25, 0.78);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      padding: 4px 6px;
+      border-radius: 999px;
+    }
+
+    .action-btn.liked { color: var(--pink); }
+    .action-btn.reposted { color: var(--green); }
+    .action-btn.bookmarked { color: var(--blue); }
+
+    /* Trends & Chips */
+    .section-card {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .trend-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .trend-row:last-child { border-bottom: none; }
+
+    /* Profile */
+    .banner {
+      height: 140px;
+      background: linear-gradient(135deg, #6d28d9 0%, #0f172a 70%);
+      position: relative;
+    }
+
+    .banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info {
+      padding: 0 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: -42px;
+      margin-bottom: 10px;
+    }
+
+    .profile-avatar-lg {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 4px solid var(--bg);
+      object-fit: cover;
+      background: var(--elevated);
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      background: var(--bg);
+    }
+
+    .pill-btn.primary {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .pill-btn.blue {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .stats-row strong {
+      color: var(--text);
+    }
+
+    /* Chat / Grok / DM */
+    .chat-list {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bubble {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 18px;
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .bubble.bot {
+      align-self: flex-start;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+    }
+
+    .chat-input-bar {
+      position: sticky;
+      bottom: 78px;
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 14px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: max(18px, calc(50% - 242px));
+      bottom: 92px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 500;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(29, 155, 240, 0.35);
+      z-index: 25;
+    }
+
+    /* Floating Bottom Glass Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 14px;
+      width: min(470px, calc(100% - 24px));
+      height: 60px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 10px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+    }
+
+    .nav-btn.active {
+      color: var(--text);
+    }
+
+    .badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Modals & Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--bg);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    .drawer-overlay {
+      justify-content: flex-start;
+      align-items: stretch;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: none;
+    }
+
+    .drawer {
+      width: min(350px, 84vw);
+      height: 100%;
+      background: #000000;
+      border-right: 1px solid var(--border);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .drawer-avatar-lg {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+    }
+
+    .drawer-accounts {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-mini-wrap {
+      position: relative;
+      width: 34px;
+      height: 34px;
+    }
+
+    .drawer-mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .drawer-mini-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+
+    .drawer-more-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .drawer-name {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #e7e9ea;
+    }
+
+    .drawer-handle {
+      font-size: 15px;
+      color: #71767b;
+      margin-top: 2px;
+    }
+
+    .drawer-stats {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      color: #71767b;
+    }
+
+    .drawer-stats strong {
+      color: #e7e9ea;
+      font-weight: 800;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 13px 6px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+      color: #e7e9ea;
+      width: 100%;
+    }
+
+    .drawer-item svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+    }
+
+    .drawer-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .drawer-divider {
+      border: none;
+      border-top: 1px solid #2f3336;
+      margin: 14px 0;
+      width: 100%;
+    }
+
+    .field {
+      width: 100%;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .field:focus {
+      border-color: var(--blue);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="top-header" id="topHeader"></header>
+    <main id="view"></main>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" id="fabBtn" title="نشر منشور" aria-label="Compose">+</button>
+
+  <!-- Floating Bottom Nav -->
+  <nav class="bottom-nav" aria-label="Bottom Navigation">
+    <button class="nav-btn active" data-tab="home" title="الرئيسية">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.1 2 10.2V21h7v-6h6v6h7V10.2L12 2.1z"/></svg>
+    </button>
+    <button class="nav-btn" data-tab="search" title="بحث">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="nav-btn" data-tab="grok" title="Grok">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20 20 4"/><path d="M7 7h10v10"/></svg>
+      <span class="badge" id="grokBadge">1</span>
+    </button>
+    <button class="nav-btn" data-tab="notifications" title="الإشعارات">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="badge" id="notifBadge">5</span>
+    </button>
+    <button class="nav-btn" data-tab="messages" title="الرسائل">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </button>
+  </nav>
+
+  <!-- Profile Drawer -->
+  <div class="overlay drawer-overlay" id="drawerOverlay">
+    <aside class="drawer" id="drawer">
+      <div class="drawer-top">
+        <img id="drawerAvatar" class="drawer-avatar-lg" alt="Avatar" />
+        <div class="drawer-accounts">
+          <div class="drawer-mini-wrap">
+            <img id="drawerSubAvatar1" class="drawer-mini-avatar" alt="Account" />
+          </div>
+          <div class="drawer-mini-wrap">
+            <img id="drawerSubAvatar2" class="drawer-mini-avatar" alt="Account" />
+            <span class="drawer-mini-badge">5</span>
+          </div>
+          <button class="drawer-more-btn" onclick="openEditProfile(); closeDrawer();" title="Edit profile">•••</button>
+        </div>
+      </div>
+
+      <div>
+        <div id="drawerName" class="drawer-name"></div>
+        <div id="drawerHandle" class="drawer-handle"></div>
+        <div class="drawer-stats">
+          <span><strong id="drawerFollowing"></strong> Following</span>
+          <span><strong id="drawerFollowers"></strong> Followers</span>
+        </div>
+      </div>
+
+      <button class="drawer-item" onclick="closeDrawer(); openProfile();">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+        <span>Profile</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('notifications');">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 2.1 3.2-.4.8 3.1 2.9 1.4-1.4 2.9 1.4 2.9-2.9 1.4-.8 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.8-3.1-2.9-1.4 1.4-2.9-1.4-2.9 2.9-1.4.8-3.1 3.2.4L12 2z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span>Subscription</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); openProfile();">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+        <span>History</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('messages');">
+        <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6.3 6.3l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span>Calls</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('search');">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-2.8 2.7-4.8 6-4.8s6 2 6 4.8"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.5c2.5.3 4.5 1.9 4.5 4.5"/></svg>
+        <span>Communities</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); openCompose();">
+        <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z"/><path d="M14 3v6h6"/><path d="M8 13h6"/><path d="M8 17h4"/></svg>
+        <span>Articles</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('home');">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        <span>Lists</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('search');">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        <span>Spaces</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); openEditProfile();">
+        <svg viewBox="0 0 24 24"><path d="M4.5 19.5c.7-3.4 2.7-6.7 5.8-9.8C13.4 6.6 16.7 4.6 20 4c-.6 3.3-2.6 6.6-5.7 9.7-3.1 3.1-6.4 5.1-9.8 5.8z"/><circle cx="15" cy="9" r="1.3"/></svg>
+        <span>Creator Studio</span>
+      </button>
+
+      <hr class="drawer-divider" />
+
+      <button class="drawer-item" onclick="closeDrawer(); switchTab('grok');">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 16 8-8"/></svg>
+        <span>Try Grok Bot</span>
+      </button>
+
+      <button class="drawer-item" onclick="toggleTheme();">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+        <span>Settings and privacy</span>
+      </button>
+
+      <button class="drawer-item" onclick="closeDrawer(); resetDemo();">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4"/><circle cx="12" cy="17.2" r="0.8" fill="currentColor"/></svg>
+        <span>Help Center</span>
+      </button>
+
+      <button class="drawer-item" style="color:#f4212e;" onclick="logoutUser();">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Log out</span>
+      </button>
+    </aside>
+  </div>
+
+  <!-- Compose Modal -->
+  <div class="overlay" id="composeOverlay">
+    <div class="sheet">
+      <div class="row-between">
+        <button onclick="closeCompose()" style="font-size:15px;">إلغاء</button>
+        <button class="pill-btn blue" onclick="publishPost()">نشر</button>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <img id="composeAvatar" class="post-avatar" alt="" />
+        <div style="flex:1;">
+          <textarea id="composeText" class="field" rows="4" placeholder="ماذا يحدث؟"></textarea>
+          <div id="composePreview" style="margin-bottom:10px;"></div>
+          <div class="row-between" style="margin-bottom:0;">
+            <div style="display:flex;gap:10px;">
+              <label class="icon-btn" title="صورة">
+                🖼️ <input type="file" accept="image/*" hidden onchange="handleComposeMedia(event, 'image')" />
+              </label>
+              <label class="icon-btn" title="فيديو">
+                🎬 <input type="file" accept="video/*" hidden onchange="handleComposeMedia(event, 'video')" />
+              </label>
+            </div>
+            <span id="charCount" style="color:var(--muted);font-size:12px;">0 / 280</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="overlay" id="editProfileOverlay">
+    <div class="sheet">
+      <div class="row-between">
+        <button onclick="closeEditProfile()">إلغاء</button>
+        <strong>تعديل الملف الشخصي</strong>
+        <button class="pill-btn primary" onclick="saveProfile()">حفظ</button>
+      </div>
+      <label class="field" style="display:block;cursor:pointer;">
+        تغيير صورة الغلاف (Banner)
+        <input type="file" accept="image/*" hidden onchange="handleProfileFile(event, 'banner')" />
+      </label>
+      <label class="field" style="display:block;cursor:pointer;">
+        تغيير الصورة الشخصية (Avatar)
+        <input type="file" accept="image/*" hidden onchange="handleProfileFile(event, 'avatar')" />
+      </label>
+      <input id="editName" class="field" placeholder="الاسم" />
+      <textarea id="editBio" class="field" rows="3" placeholder="البايو (Bio)"></textarea>
+      <input id="editLocation" class="field" placeholder="الموقع" />
+      <input id="editWebsite" class="field" placeholder="الموقع الإلكتروني" />
+    </div>
+  </div>
+
+  <!-- Post Detail / Replies Modal -->
+  <div class="overlay" id="detailOverlay">
+    <div class="sheet" id="detailSheet"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "x_clone_state_v3";
+
+    const defaultAvatar = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><defs><linearGradient id='av' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#6d28d9'/><stop offset='100%' stop-color='#06b6d4'/></linearGradient></defs><rect width='120' height='120' fill='url(#av)'/><circle cx='60' cy='46' r='20' fill='#ffffff' fill-opacity='0.9'/><path d='M24 104c4-22 20-34 36-34s32 12 36 34' fill='#ffffff' fill-opacity='0.9'/></svg>`
+    );
+
+    function createNicePhotoSvg(index, label, c1, c2, accent) {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='720' height='420'><defs><linearGradient id='g${index}' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='${c1}'/><stop offset='100%' stop-color='${c2}'/></linearGradient></defs><rect width='720' height='420' fill='url(#g${index})'/><circle cx='590' cy='90' r='115' fill='${accent}' fill-opacity='0.22'/><circle cx='120' cy='345' r='150' fill='#000000' fill-opacity='0.22'/><rect x='36' y='36' width='648' height='348' rx='24' fill='none' stroke='#ffffff' stroke-opacity='0.18' stroke-width='2'/><text x='360' y='205' text-anchor='middle' fill='#ffffff' font-size='40' font-family='sans-serif' font-weight='800'>${label}</text><text x='360' y='252' text-anchor='middle' fill='#e7e9ea' fill-opacity='0.85' font-size='18' font-family='sans-serif'>X Gallery · #${index}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const extra30PhotoPosts = Array.from({ length: 30 }, (_, i) => {
+      const n = i + 1;
+      const themes = [
+        ["#0f172a", "#1d9bf0", "#38bdf8", "SUNSET BAY"],
+        ["#111827", "#10b981", "#6ee7b7", "ALPINE PINE"],
+        ["#1f1135", "#ec4899", "#f9a8d4", "NEON NIGHTS"],
+        ["#27170a", "#f59e0b", "#fcd34d", "GOLDEN DUNE"],
+        ["#0c2d48", "#06b6d4", "#67e8f9", "OCEAN WAVE"],
+        ["#2b0d1b", "#f43f5e", "#fda4af", "CRIMSON SKY"]
+      ];
+      const [c1, c2, accent, label] = themes[i % themes.length];
+      return {
+        id: `p_extra_${n}`,
+        author: `X Studio ${n}`,
+        handle: `@x_studio_${n}`,
+        avatar: defaultAvatar,
+        verified: n % 2 === 0,
+        following: n % 3 === 0,
+        time: `${(n % 23) + 1}h`,
+        text: `صورة جميلة #${n} — ${label} ✨ #Photography #X`,
+        mediaType: "image",
+        mediaUrl: createNicePhotoSvg(n, label, c1, c2, accent),
+        muted: true,
+        replies: (n * 2) % 30,
+        reposts: (n * 7) % 180,
+        likes: 50 + n * 19,
+        views: `${(n * 2.4).toFixed(1)}K`,
+        liked: false,
+        reposted: false,
+        bookmarked: false,
+        comments: []
+      };
+    });
+
+    const defaultState = {
+      tab: "home",
+      homeSubTab: "forYou",
+      profileSubTab: "posts",
+      notifFilter: "all",
+      searchQuery: "",
+      theme: "dark",
+      unreadNotifs: 5,
+      unreadGrok: 1,
+      activeDmId: "dm1",
+      user: {
+        name: "Zaid Al-Noor",
+        handle: "@zaid_noor",
+        bio: "مطور واجهات ومحرر محتوى رياضي وتقني.",
+        location: "العراق",
+        website: "https://x.com",
+        following: 5,
+        followers: 0,
+        avatar: defaultAvatar,
+        banner: ""
+      },
+      draftProfile: {},
+      draftMedia: null,
+      recentSearches: ["#UCL", "Neymar", "@PSG_espanol"],
+      trends: [
+        { tag: "#UCL", category: "الرياضة · متداول", posts: "84.2K" },
+        { tag: "Neymar", category: "كرة القدم", posts: "51.9K" },
+        { tag: "#PSG_espanol", category: "دوري الأبطال", posts: "19.4K" },
+        { tag: "GitHub Pages", category: "التقنية", posts: "12.1K" }
+      ],
+      posts: [
+        {
+          id: "p1",
+          author: "Liga de Campeones",
+          handle: "@LigadeCampeones",
+          avatar: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><circle cx='50' cy='50' r='50' fill='#102a71'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' fill='#fff' font-size='32' font-family='sans-serif'>UCL</text></svg>`),
+          verified: true,
+          following: true,
+          time: "4h",
+          text: "😎 Locura de @neymarjr para cerrar el año 🎯\n#UCL | @PSG_espanol",
+          mediaType: "image",
+          mediaUrl: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='720' height='420'><rect width='720' height='420' fill='#245a2a'/><rect x='30' y='30' width='660' height='360' fill='none' stroke='#86efac' stroke-width='4'/><circle cx='360' cy='210' r='68' fill='none' stroke='#86efac' stroke-width='4'/><text x='360' y='222' text-anchor='middle' fill='#fff' font-size='36' font-family='sans-serif'>UCL MATCHDAY</text></svg>`),
+          muted: true,
+          replies: 1,
+          reposts: 39,
+          likes: 627,
+          views: "128K",
+          liked: false,
+          reposted: false,
+          bookmarked: false,
+          comments: [
+            { author: "Fan", text: "هدف عالمي 🔥" }
+          ]
+        },
+        {
+          id: "p2",
+          author: "it's dark inside",
+          handle: "@MDduo",
+          avatar: defaultAvatar,
+          verified: false,
+          following: false,
+          time: "23h",
+          text: "واجهة X جاهزة للرفع على GitHub Pages مع بحث فوري وتعديل ملف شخصي.",
+          mediaType: null,
+          mediaUrl: null,
+          muted: true,
+          replies: 2,
+          reposts: 8,
+          likes: 94,
+          views: "9.4K",
+          liked: false,
+          reposted: false,
+          bookmarked: false,
+          comments: []
+        },
+        ...extra30PhotoPosts
+      ],
+      notifications: [
+        { id: "n1", type: "verified", text: "أعجب حساب موثق بمنشورك." },
+        { id: "n2", type: "mentions", text: "أشار إليك @PSG_espanol في منشور." },
+        { id: "n3", type: "all", text: "أعاد 39 شخصاً نشر #UCL." },
+        { id: "n4", type: "all", text: "تم حفظ التغييرات في ملفك الشخصي." },
+        { id: "n5", type: "mentions", text: "رد جديد على منشورك." }
+      ],
+      grokMessages: [
+        { role: "bot", text: "أهلاً بك في Grok! اسألني عن أي شيء أو ابحث عن ملخصات المباريات." }
+      ],
+      dms: [
+        {
+          id: "dm1",
+          name: "أحمد التقني",
+          handle: "@ahmed_dev",
+          messages: [
+            { from: "them", text: "هلا، رفعت الواجهة على GitHub؟" },
+            { from: "me", text: "أي نعم، شغالة بالكامل." }
+          ]
+        },
+        {
+          id: "dm2",
+          name: "Liga de Campeones",
+          handle: "@LigadeCampeones",
+          messages: [
+            { from: "them", text: "Gracias por seguir la cobertura de la #UCL." }
+          ]
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dim", state.theme === "dim");
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "dim" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    function resetDemo() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(defaultState);
+      applyTheme();
+      closeDrawer();
+      document.querySelector(".bottom-nav").style.display = "flex";
+      render();
+    }
+
+    function logoutUser() {
+      closeDrawer();
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(defaultState);
+      state.user.name = "";
+      state.user.handle = "";
+      document.getElementById("fabBtn").style.display = "none";
+      document.querySelector(".bottom-nav").style.display = "none";
+      document.getElementById("topHeader").innerHTML = `
+        <div class="header-bar">
+          <div class="brand-logo">𝕏</div>
+          <div class="header-title">تسجيل الدخول</div>
+        </div>
+      `;
+      document.getElementById("view").innerHTML = `
+        <div class="empty" style="padding-top:70px;">
+          <div style="font-size:34px;font-weight:800;color:var(--text);margin-bottom:10px;">𝕏</div>
+          <div style="font-size:17px;font-weight:700;color:var(--text);margin-bottom:18px;">تم تسجيل الخروج</div>
+          <input id="loginName" class="field" placeholder="الاسم (مثال: Zaid Al-Noor)" />
+          <input id="loginHandle" class="field" placeholder="المعرف (مثال: @zaid_noor)" />
+          <button class="pill-btn blue" style="width:100%;padding:12px;" onclick="loginUser()">دخول إلى الحساب</button>
+        </div>
+      `;
+    }
+
+    function loginUser() {
+      const nameVal = (document.getElementById("loginName")?.value || "").trim() || "Zaid Al-Noor";
+      const rawHandle = (document.getElementById("loginHandle")?.value || "").trim() || "@zaid_noor";
+      const handleVal = rawHandle.startsWith("@") ? rawHandle : "@" + rawHandle;
+      state = structuredClone(defaultState);
+      state.user.name = nameVal;
+      state.user.handle = handleVal;
+      saveState();
+      document.querySelector(".bottom-nav").style.display = "flex";
+      render();
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      if (tab === "notifications") state.unreadNotifs = 0;
+      if (tab === "grok") state.unreadGrok = 0;
+      saveState();
+      render();
+      if (tab === "search") {
+        setTimeout(() => {
+          const input = document.getElementById("searchInput");
+          if (input) input.focus();
+        }, 40);
+      }
+    }
+
+    function openDrawer() {
+      const avatarUrl = state.user.avatar || defaultAvatar;
+      document.getElementById("drawerAvatar").src = avatarUrl;
+      document.getElementById("drawerSubAvatar1").src = state.posts[0]?.avatar || avatarUrl;
+      document.getElementById("drawerSubAvatar2").src = avatarUrl;
+      document.getElementById("drawerName").textContent = state.user.name;
+      document.getElementById("drawerHandle").textContent = state.user.handle;
+      document.getElementById("drawerFollowing").textContent = state.user.following;
+      document.getElementById("drawerFollowers").textContent = state.user.followers;
+      document.getElementById("drawerOverlay").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerOverlay").classList.remove("open");
+    }
+
+    function openProfile() {
+      state.tab = "profile";
+      state.profileSubTab = "posts";
+      render();
+    }
+
+    function openCompose() {
+      state.draftMedia = null;
+      document.getElementById("composeAvatar").src = state.user.avatar || defaultAvatar;
+      document.getElementById("composeText").value = "";
+      document.getElementById("composePreview").innerHTML = "";
+      document.getElementById("charCount").textContent = "0 / 280";
+      document.getElementById("composeOverlay").classList.add("open");
+      setTimeout(() => document.getElementById("composeText").focus(), 40);
+    }
+
+    function closeCompose() {
+      document.getElementById("composeOverlay").classList.remove("open");
+    }
+
+    function handleComposeMedia(e, type) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.draftMedia = { type, url: reader.result };
+        const box = document.getElementById("composePreview");
+        box.innerHTML = type === "video"
+          ? `<div class="media-box"><video src="${reader.result}" controls></video></div>`
+          : `<div class="media-box"><img src="${reader.result}" alt="preview" /></div>`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function publishPost() {
+      const text = document.getElementById("composeText").value.trim();
+      if (!text && !state.draftMedia) return;
+      const newPost = {
+        id: "p_" + Date.now(),
+        author: state.user.name,
+        handle: state.user.handle,
+        avatar: state.user.avatar || defaultAvatar,
+        verified: true,
+        following: true,
+        time: "الآن",
+        text,
+        mediaType: state.draftMedia?.type || null,
+        mediaUrl: state.draftMedia?.url || null,
+        muted: true,
+        replies: 0,
+        reposts: 0,
+        likes: 0,
+        views: "1",
+        liked: false,
+        reposted: false,
+        bookmarked: false,
+        comments: []
+      };
+      state.posts.unshift(newPost);
+      state.draftMedia = null;
+      saveState();
+      closeCompose();
+      render();
+    }
+
+    function openEditProfile() {
+      state.draftProfile = { ...state.user };
+      document.getElementById("editName").value = state.user.name;
+      document.getElementById("editBio").value = state.user.bio;
+      document.getElementById("editLocation").value = state.user.location;
+      document.getElementById("editWebsite").value = state.user.website;
+      document.getElementById("editProfileOverlay").classList.add("open");
+    }
+
+    function closeEditProfile() {
+      document.getElementById("editProfileOverlay").classList.remove("open");
+    }
+
+    function handleProfileFile(e, field) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.draftProfile[field] = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfile() {
+      state.user = {
+        ...state.user,
+        ...state.draftProfile,
+        name: document.getElementById("editName").value.trim() || state.user.name,
+        bio: document.getElementById("editBio").value.trim(),
+        location: document.getElementById("editLocation").value.trim(),
+        website: document.getElementById("editWebsite").value.trim()
+      };
+      state.posts.forEach(p => {
+        if (p.handle === state.user.handle) {
+          p.author = state.user.name;
+          p.avatar = state.user.avatar || defaultAvatar;
+        }
+      });
+      saveState();
+      closeEditProfile();
+      render();
+    }
+
+    function toggleAction(id, key) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post[key] = !post[key];
+      if (key === "liked") post.likes += post.liked ? 1 : -1;
+      if (key === "reposted") post.reposts += post.reposted ? 1 : -1;
+      saveState();
+      render();
+    }
+
+    function toggleMute(id, ev) {
+      ev.stopPropagation();
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.muted = !post.muted;
+      saveState();
+      render();
+    }
+
+    function openDetail(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      const sheet = document.getElementById("detailSheet");
+      sheet.innerHTML = `
+        <div class="row-between">
+          <button onclick="closeDetail()">✕ إغلاق</button>
+          <strong>المنشور</strong>
+          <span></span>
+        </div>
+        ${renderPostHtml(post)}
+        <div style="margin-top:12px;">
+          <div class="section-title">الردود (${post.comments.length})</div>
+          ${post.comments.map(c => `<div class="bubble bot" style="margin-bottom:8px;"><strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}</div>`).join("") || `<div class="empty">لا توجد ردود بعد.</div>`}
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <input id="replyInput" class="field" style="margin-bottom:0;" placeholder="اكتب ردك..." />
+            <button class="pill-btn blue" onclick="addReply('${post.id}')">رد</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailOverlay").classList.add("open");
+    }
+
+    function closeDetail() {
+      document.getElementById("detailOverlay").classList.remove("open");
+    }
+
+    function addReply(id) {
+      const input = document.getElementById("replyInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const post = state.posts.find(p => p.id === id);
+      if (!post) return;
+      post.comments.push({ author: state.user.name, text });
+      post.replies += 1;
+      saveState();
+      openDetail(id);
+      render();
+    }
+
+    function escapeHtml(str = "") {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderPostHtml(p) {
+      const media = p.mediaUrl ? (
+        p.mediaType === "video"
+          ? `<div class="media-box"><video src="${p.mediaUrl}" controls ${p.muted ? "muted" : ""}></video></div>`
+          : `<div class="media-box"><img src="${p.mediaUrl}" alt="media" /><button class="mute-btn" onclick="toggleMute('${p.id}', event)">${p.muted ? "🔇" : "🔊"}</button></div>`
+      ) : "";
+
+      return `
+        <article class="post" onclick="openDetail('${p.id}')">
+          <img class="post-avatar" src="${p.avatar || defaultAvatar}" alt="" />
+          <div class="post-body">
+            <div class="post-meta">
+              <span class="post-name">${escapeHtml(p.author)}</span>
+              ${p.verified ? `<span class="verified">✓</span>` : ""}
+              <span class="post-handle">${escapeHtml(p.handle)}</span>
+              <span class="post-time">· ${escapeHtml(p.time)}</span>
+            </div>
+            <div class="post-text">${escapeHtml(p.text)}</div>
+            ${media}
+            <div class="post-actions" onclick="event.stopPropagation()">
+              <button class="action-btn" onclick="openDetail('${p.id}')">💬 ${p.replies}</button>
+              <button class="action-btn ${p.reposted ? "reposted" : ""}" onclick="toggleAction('${p.id}', 'reposted')">🔁 ${p.reposts}</button>
+              <button class="action-btn ${p.liked ? "liked" : ""}" onclick="toggleAction('${p.id}', 'liked')">♥ ${p.likes}</button>
+              <button class="action-btn ${p.bookmarked ? "bookmarked" : ""}" onclick="toggleAction('${p.id}', 'bookmarked')">🔖</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHeader() {
+      const header = document.getElementById("topHeader");
+      if (state.tab === "home") {
+        header.innerHTML = `
+          <div class="header-bar">
+            <button class="avatar-btn" onclick="openDrawer()" title="القائمة">
+              <img src="${state.user.avatar || defaultAvatar}" alt="Profile" />
+            </button>
+            <div class="brand-logo">𝕏</div>
+            <button class="icon-btn" onclick="openProfile()" title="ملفي الشخصي">👤</button>
+          </div>
+          <div class="feed-tabs">
+            <button class="feed-tab ${state.homeSubTab === "forYou" ? "active" : ""}" onclick="state.homeSubTab='forYou';saveState();render();">For you</button>
+            <button class="feed-tab ${state.homeSubTab === "following" ? "active" : ""}" onclick="state.homeSubTab='following';saveState();render();">Following</button>
+            <button class="feed-tab" onclick="openCompose()">Add +</button>
+          </div>
+        `;
+      } else if (state.tab === "search") {
+        header.innerHTML = `
+          <div class="search-wrap">
+            <button class="avatar-btn" onclick="openDrawer()"><img src="${state.user.avatar || defaultAvatar}" alt="" /></button>
+            <div class="search-box">
+              <span>🔍</span>
+              <input id="searchInput" type="search" value="${escapeHtml(state.searchQuery)}" placeholder="Search X" oninput="onSearchInput(this.value)" />
+              <button class="clear-btn ${state.searchQuery ? "visible" : ""}" onclick="onSearchInput('')">✕</button>
+            </div>
+          </div>
+        `;
+      } else if (state.tab === "profile") {
+        header.innerHTML = `
+          <div class="header-bar">
+            <button class="icon-btn" onclick="switchTab('home')">←</button>
+            <div class="header-title">${escapeHtml(state.user.name)}</div>
+            <button class="pill-btn" onclick="openEditProfile()">تعديل</button>
+          </div>
+        `;
+      } else {
+        const titles = { grok: "Grok", notifications: "الإشعارات", messages: "الرسائل" };
+        header.innerHTML = `
+          <div class="header-bar">
+            <button class="avatar-btn" onclick="openDrawer()"><img src="${state.user.avatar || defaultAvatar}" alt="" /></button>
+            <div class="header-title">${titles[state.tab] || "X"}</div>
+            <button class="icon-btn" onclick="switchTab('home')">✕</button>
+          </div>
+        `;
+      }
+    }
+
+    function onSearchInput(val) {
+      state.searchQuery = val;
+      if (val.trim() && !state.recentSearches.includes(val.trim())) {
+        state.recentSearches.unshift(val.trim());
+        state.recentSearches = state.recentSearches.slice(0, 6);
+      }
+      saveState();
+      const view = document.getElementById("view");
+      view.innerHTML = renderSearchView();
+      const clearBtn = document.querySelector(".clear-btn");
+      if (clearBtn) clearBtn.classList.toggle("visible", Boolean(state.searchQuery));
+    }
+
+    function applySearchChip(tag) {
+      state.searchQuery = tag;
+      saveState();
+      render();
+      setTimeout(() => {
+        const input = document.getElementById("searchInput");
+        if (input) input.focus();
+      }, 30);
+    }
+
+    function renderSearchView() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const matches = q
+        ? state.posts.filter(p =>
+            p.text.toLowerCase().includes(q) ||
+            p.author.toLowerCase().includes(q) ||
+            p.handle.toLowerCase().includes(q)
+          )
+        : [];
+
+      const chipsHtml = state.recentSearches.map(s =>
+        `<button class="chip" onclick="applySearchChip('${escapeHtml(s)}')">${escapeHtml(s)}</button>`
+      ).join("");
+
+      const trendsHtml = state.trends.map(t => `
+        <div class="trend-row" onclick="applySearchChip('${escapeHtml(t.tag)}')">
+          <div>
+            <div style="color:var(--muted);font-size:12px;">${escapeHtml(t.category)}</div>
+            <div style="font-weight:700;font-size:15px;">${escapeHtml(t.tag)}</div>
+          </div>
+          <span style="color:var(--muted);font-size:12px;">${escapeHtml(t.posts)}</span>
+        </div>
+      `).join("");
+
+      return `
+        <div class="section-card">
+          <div class="section-title">عمليات بحث حديثة</div>
+          <div class="chips">${chipsHtml}</div>
+        </div>
+        ${q ? `
+          <div class="section-card" style="padding-bottom:6px;"><strong>نتائج البحث عن: ${escapeHtml(state.searchQuery)}</strong></div>
+          ${matches.length ? matches.map(renderPostHtml).join("") : `<div class="empty">لا توجد نتائج مطابقة.</div>`}
+        ` : `
+          <div class="section-card">
+            <div class="section-title">الأكثر تداولاً</div>
+            ${trendsHtml}
+          </div>
+        `}
+      `;
+    }
+
+    function renderProfileView() {
+      const myPosts = state.posts.filter(p => p.handle === state.user.handle);
+      let list = myPosts;
+      if (state.profileSubTab === "media") list = myPosts.filter(p => p.mediaUrl);
+      if (state.profileSubTab === "likes") list = state.posts.filter(p => p.liked);
+
+      return `
+        <div class="banner">
+          ${state.user.banner ? `<img src="${state.user.banner}" alt="Banner" />` : ""}
+        </div>
+        <div class="profile-info">
+          <div class="profile-top-row">
+            <img class="profile-avatar-lg" src="${state.user.avatar || defaultAvatar}" alt="" />
+            <button class="pill-btn" onclick="openEditProfile()">Edit profile</button>
+          </div>
+          <div style="font-size:20px;font-weight:800;">${escapeHtml(state.user.name)}</div>
+          <div style="color:var(--muted);font-size:14px;">${escapeHtml(state.user.handle)}</div>
+          <p style="margin:8px 0;font-size:14px;line-height:1.45;">${escapeHtml(state.user.bio)}</p>
+          <div style="color:var(--muted);font-size:13px;">
+            📍 ${escapeHtml(state.user.location)} · 🔗 ${escapeHtml(state.user.website)}
+          </div>
+          <div class="stats-row">
+            <span><strong>${state.user.following}</strong> Following</span>
+            <span><strong>${state.user.followers}</strong> Followers</span>
+          </div>
+        </div>
+        <div class="feed-tabs">
+          <button class="feed-tab ${state.profileSubTab === "posts" ? "active" : ""}" onclick="state.profileSubTab='posts';saveState();render();">Posts</button>
+          <button class="feed-tab ${state.profileSubTab === "media" ? "active" : ""}" onclick="state.profileSubTab='media';saveState();render();">Media</button>
+          <button class="feed-tab ${state.profileSubTab === "likes" ? "active" : ""}" onclick="state.profileSubTab='likes';saveState();render();">Likes</button>
+        </div>
+        ${list.length ? list.map(renderPostHtml).join("") : `<div class="empty">لا توجد منشورات في هذا القسم.</div>`}
+      `;
+    }
+
+    function renderGrokView() {
+      return `
+        <div class="chat-list">
+          ${state.grokMessages.map(m => `<div class="bubble ${m.role}">${escapeHtml(m.text)}</div>`).join("")}
+        </div>
+        <div class="chat-input-bar">
+          <input id="grokInput" placeholder="اسأل Grok..." onkeydown="if(event.key==='Enter')sendGrok()" />
+          <button class="pill-btn blue" onclick="sendGrok()">إرسال</button>
+        </div>
+      `;
+    }
+
+    function sendGrok() {
+      const input = document.getElementById("grokInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.grokMessages.push({ role: "user", text });
+      state.grokMessages.push({ role: "bot", text: `ملخص سريع حول "${text}": يمكنك متابعة أحدث المنشورات والهاشتاجات من تبويب البحث.` });
+      saveState();
+      render();
+    }
+
+    function renderNotificationsView() {
+      const filtered = state.notifications.filter(n => state.notifFilter === "all" || n.type === state.notifFilter);
+      return `
+        <div class="feed-tabs">
+          <button class="feed-tab ${state.notifFilter === "all" ? "active" : ""}" onclick="state.notifFilter='all';saveState();render();">All</button>
+          <button class="feed-tab ${state.notifFilter === "verified" ? "active" : ""}" onclick="state.notifFilter='verified';saveState();render();">Verified</button>
+          <button class="feed-tab ${state.notifFilter === "mentions" ? "active" : ""}" onclick="state.notifFilter='mentions';saveState();render();">Mentions</button>
+        </div>
+        ${filtered.map(n => `<div class="post"><div class="post-body"><div class="post-text">${escapeHtml(n.text)}</div></div></div>`).join("")}
+      `;
+    }
+
+    function renderMessagesView() {
+      const active = state.dms.find(d => d.id === state.activeDmId) || state.dms[0];
+      return `
+        <div class="feed-tabs">
+          ${state.dms.map(d => `
+            <button class="feed-tab ${d.id === active.id ? "active" : ""}" onclick="state.activeDmId='${d.id}';saveState();render();">${escapeHtml(d.name)}</button>
+          `).join("")}
+        </div>
+        <div class="chat-list">
+          ${active.messages.map(m => `<div class="bubble ${m.from === "me" ? "user" : "bot"}">${escapeHtml(m.text)}</div>`).join("")}
+        </div>
+        <div class="chat-input-bar">
+          <input id="dmInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter')sendDm()" />
+          <button class="pill-btn blue" onclick="sendDm()">إرسال</button>
+        </div>
+      `;
+    }
+
+    function sendDm() {
+      const input = document.getElementById("dmInput");
+      const text = input.value.trim();
+      if (!text) return;
+      const active = state.dms.find(d => d.id === state.activeDmId) || state.dms[0];
+      active.messages.push({ from: "me", text });
+      saveState();
+      render();
+    }
+
+    function render() {
+      applyTheme();
+      renderHeader();
+
+      const view = document.getElementById("view");
+      if (state.tab === "home") {
+        const list = state.homeSubTab === "following"
+          ? state.posts.filter(p => p.following || p.handle === state.user.handle)
+          : state.posts;
+        view.innerHTML = list.length ? list.map(renderPostHtml).join("") : `<div class="empty">لا توجد منشورات.</div>`;
+      } else if (state.tab === "search") {
+        view.innerHTML = renderSearchView();
+      } else if (state.tab === "profile") {
+        view.innerHTML = renderProfileView();
+      } else if (state.tab === "grok") {
+        view.innerHTML = renderGrokView();
+      } else if (state.tab === "notifications") {
+        view.innerHTML = renderNotificationsView();
+      } else if (state.tab === "messages") {
+        view.innerHTML = renderMessagesView();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === state.tab);
+      });
+
+      const grokBadge = document.getElementById("grokBadge");
+      const notifBadge = document.getElementById("notifBadge");
+      grokBadge.textContent = state.unreadGrok;
+      grokBadge.style.display = state.unreadGrok > 0 ? "grid" : "none";
+      notifBadge.textContent = state.unreadNotifs;
+      notifBadge.style.display = state.unreadNotifs > 0 ? "grid" : "none";
+
+      document.getElementById("fabBtn").style.display =
+        (state.tab === "home" || state.tab === "profile" || state.tab === "search") ? "grid" : "none";
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("fabBtn").addEventListener("click", openCompose);
+
+    document.getElementById("composeText").addEventListener("input", e => {
+      document.getElementById("charCount").textContent = `${e.target.value.length} / 280`;
+    });
+
+    ["drawerOverlay", "composeOverlay", "editProfileOverlay", "detailOverlay"].forEach(id => {
+      document.getElementById(id).addEventListener("click", e => {
+        if (e.target.id === id) e.target.classList.remove("open");
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
