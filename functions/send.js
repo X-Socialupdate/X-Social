@@ -1,57 +1,39 @@
 export async function onRequestPost(context) {
+  const { request, env } = context;
+
   try {
-    const data = await context.request.json();
+    const body = await request.json();
+    const text = body.message || body.text;
 
-    const username = data.username?.toString().trim();
-    const loginStatus = data.loginStatus?.toString().trim();
-
-    if (!username || !loginStatus) {
-      return Response.json(
-        { error: "البيانات ناقصة" },
-        { status: 400 }
-      );
+    if (!text) {
+      return new Response(JSON.stringify({ ok: false, error: "النص فارغ" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
-    const BOT_TOKEN = context.env.TELEGRAM_BOT_TOKEN;
-    const CHAT_ID = context.env.TELEGRAM_CHAT_ID;
-
-    if (!BOT_TOKEN || !CHAT_ID) {
-      return Response.json(
-        { error: "إعدادات البوت ناقصة" },
-        { status: 500 }
-      );
-    }
-
-    const message =
-      `إشعار تسجيل دخول\nاسم المستخدم: ${username}\nالحالة: ${loginStatus}`;
-
-    const response = await fetch(
-      `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+    const tgRes = await fetch(
+      `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          chat_id: CHAT_ID,
-          text: message
-        })
+          chat_id: env.TELEGRAM_CHAT_ID,
+          text,
+          parse_mode: "HTML",
+        }),
       }
     );
 
-    if (!response.ok) {
-      return Response.json(
-        { error: "فشل الإرسال" },
-        { status: 502 }
-      );
-    }
-
-    return Response.json({ success: true });
-
-  } catch {
-    return Response.json(
-      { error: "حدث خطأ" },
-      { status: 500 }
-    );
+    const data = await tgRes.json();
+    return new Response(JSON.stringify(data), {
+      status: tgRes.ok ? 200 : 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (err) {
+    return new Response(JSON.stringify({ ok: false, error: "طلب غير صالح" }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
   }
 }
