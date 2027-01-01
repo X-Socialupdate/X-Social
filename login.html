@@ -6,261 +6,161 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>X-Social - تسجيل الدخول</title>
+<title>X-Social</title>
 
 <style>
 
-* {
+*{box-sizing:border-box}
 
-  box-sizing: border-box;
+body{
 
-}
+ margin:0;
 
-body {
+ min-height:100vh;
 
-  margin: 0;
+ background:#08090f;
 
-  min-height: 100vh;
+ color:#fff;
 
-  background: #08090f;
+ font-family:Arial,sans-serif;
 
-  color: white;
+ display:flex;
 
-  font-family: Arial, sans-serif;
+ align-items:center;
 
-  display: flex;
+ justify-content:center;
 
-  align-items: center;
-
-  justify-content: center;
-
-  padding: 25px;
+ padding:20px;
 
 }
 
-.login-card {
+.login-card{
 
-  width: 100%;
+ width:100%;
 
-  max-width: 755px;
+ max-width:390px;
 
-  background: #161923;
+ background:#161923;
 
-  border: 2px solid #293244;
+ border:1px solid #30394a;
 
-  border-radius: 38px;
+ border-radius:25px;
 
-  padding: 75px 58px 65px;
+ padding:35px 24px;
 
-  text-align: center;
-
-}
-
-.logo {
-
-  font-size: 90px;
-
-  color: #4389e8;
-
-  font-weight: 300;
-
-  line-height: 1;
-
-  margin-bottom: 55px;
+ text-align:center;
 
 }
 
-h1 {
+.logo{
 
-  font-size: 45px;
+ color:#4389e8;
 
-  margin: 0 0 35px;
+ font-size:58px;
 
-}
+ font-weight:300;
 
-.subtitle {
-
-  font-size: 26px;
-
-  color: #aab1c0;
-
-  margin-bottom: 65px;
+ margin-bottom:22px;
 
 }
 
-.field {
+h1{font-size:27px;margin:0 0 12px}
 
-  text-align: right;
+.subtitle{
 
-  margin-bottom: 38px;
+ color:#aab1c0;
 
-}
+ font-size:16px;
 
-label {
-
-  display: block;
-
-  font-size: 25px;
-
-  margin-bottom: 17px;
+ margin-bottom:35px;
 
 }
 
-input {
+.field{text-align:right;margin-bottom:22px}
 
-  width: 100%;
+label{
 
-  height: 105px;
+ display:block;
 
-  border: 2px solid #344157;
+ font-size:17px;
 
-  border-radius: 22px;
-
-  background: #08090f;
-
-  color: white;
-
-  padding: 20px;
-
-  font-size: 25px;
-
-  text-align: right;
-
-  outline: none;
+ margin-bottom:10px;
 
 }
 
-input:focus {
+input{
 
-  border-color: #4389e8;
+ width:100%;
 
-}
+ height:57px;
 
-button {
+ background:#08090f;
 
-  width: 100%;
+ border:1px solid #344157;
 
-  height: 108px;
+ border-radius:15px;
 
-  border: none;
+ color:white;
 
-  border-radius: 22px;
+ padding:12px 16px;
 
-  background: #4389e8;
+ font-size:17px;
 
-  color: white;
+ text-align:right;
 
-  font-size: 30px;
-
-  font-weight: bold;
-
-  cursor: pointer;
-
-  margin-top: 10px;
+ outline:none;
 
 }
 
-button:disabled {
+input:focus{border-color:#4389e8}
 
-  opacity: .7;
+button{
 
-}
+ width:100%;
 
-.message {
+ height:58px;
 
-  color: #ff7777;
+ border:0;
 
-  font-size: 17px;
+ border-radius:15px;
 
-  margin-top: 15px;
+ background:#4389e8;
 
-}
+ color:white;
 
-.register {
+ font-size:20px;
 
-  margin-top: 48px;
+ font-weight:bold;
 
-  color: #b0b3bc;
+ cursor:pointer;
 
-  font-size: 23px;
-
-}
-
-.register a {
-
-  color: #65a7f5;
-
-  text-decoration: none;
+ margin-top:8px;
 
 }
 
-@media(max-width: 600px) {
+button:disabled{opacity:.7}
 
-  body {
+.message{color:#ff7777;font-size:14px;margin-top:12px}
 
-    padding: 15px;
+.register{
 
-  }
+ margin-top:30px;
 
-  .login-card {
+ font-size:15px;
 
-    padding: 45px 24px;
+ color:#b0b3bc;
 
-    border-radius: 28px;
+}
 
-  }
+.register a{color:#65a7f5;text-decoration:none}
 
-  .logo {
+@media(max-height:650px){
 
-    font-size: 75px;
+ body{align-items:flex-start}
 
-    margin-bottom: 35px;
-
-  }
-
-  h1 {
-
-    font-size: 34px;
-
-  }
-
-  .subtitle {
-
-    font-size: 19px;
-
-    margin-bottom: 45px;
-
-  }
-
-  label {
-
-    font-size: 20px;
-
-  }
-
-  input {
-
-    height: 75px;
-
-    font-size: 20px;
-
-  }
-
-  button {
-
-    height: 80px;
-
-    font-size: 25px;
-
-  }
-
-  .register {
-
-    font-size: 17px;
-
-  }
+ .login-card{margin:15px auto}
 
 }
 
@@ -272,109 +172,75 @@ button:disabled {
 
 <div class="login-card">
 
-  <div class="logo">𝕏</div>
+ <div class="logo">𝕏</div>
 
-  <h1>مرحباً بك في X</h1>
+ <h1>مرحباً بك في X</h1>
 
-  <div class="subtitle">
+ <div class="subtitle">منصتك للتواصل ومشاركة الأفكار</div>
 
-    منصتك للتواصل ومشاركة الأفكار
+ <form id="loginForm">
+
+  <div class="field">
+
+   <label for="username">اسم المستخدم</label>
+
+   <input id="username" type="text" placeholder="اكتب اسم المستخدم" required>
+
+  </div>
+
+  <div class="field">
+
+   <label for="password">كلمة المرور</label>
+
+   <input id="password" type="password" placeholder="اكتب كلمة المرور" required>
 
   </div>
 
-  <form id="loginForm">
+  <button type="submit" id="loginButton">تسجيل الدخول</button>
 
-    <div class="field">
+  <div class="message" id="message"></div>
 
-      <label for="username">اسم المستخدم</label>
+ </form>
 
-      <input
+ <div class="register">
 
-        id="username"
+  ليس لديك حساب؟
 
-        type="text"
+  <a href="./register.html">إنشاء حساب جديد</a>
 
-        placeholder="اكتب اسم المستخدم"
-
-        autocomplete="username"
-
-        required
-
-      >
-
-    </div>
-
-    <div class="field">
-
-      <label for="password">كلمة المرور</label>
-
-      <input
-
-        id="password"
-
-        type="password"
-
-        placeholder="اكتب كلمة المرور"
-
-        autocomplete="current-password"
-
-        required
-
-      >
-
-    </div>
-
-    <button type="submit" id="loginButton">
-
-      تسجيل الدخول
-
-    </button>
-
-    <div class="message" id="message"></div>
-
-  </form>
-
-  <div class="register">
-
-    ليس لديك حساب؟
-
-    <a href="./register.html">إنشاء حساب جديد</a>
-
-  </div>
+ </div>
 
 </div>
 
 <script>
 
-document.getElementById("loginForm").addEventListener("submit", function(e) {
+document.getElementById("loginForm").addEventListener("submit",function(e){
 
-  e.preventDefault();
+ e.preventDefault();
 
-  const username = document.getElementById("username").value.trim();
+ const username=document.getElementById("username").value.trim();
 
-  const password = document.getElementById("password").value;
+ const password=document.getElementById("password").value;
 
-  const message = document.getElementById("message");
+ const message=document.getElementById("message");
 
-  const button = document.getElementById("loginButton");
+ const button=document.getElementById("loginButton");
 
-  if (!username || !password) {
+ if(!username||!password){
 
-    message.textContent = "يرجى ملء جميع الحقول";
+  message.textContent="يرجى ملء جميع الحقول";
 
-    return;
+  return;
 
-  }
+ }
 
-  button.disabled = true;
+ button.disabled=true;
 
-  button.textContent = "جاري الدخول...";
+ button.textContent="جاري الدخول...";
 
-  // نموذج واجهة تجريبي فقط، وليس مصادقة حقيقية.
+ localStorage.setItem("x_social_user",username);
 
-  localStorage.setItem("x_social_user", username);
-
-  window.location.href = "./feed.html";
+ window.location.href="./feed.html";
 
 });
 
